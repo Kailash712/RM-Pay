@@ -135,7 +135,7 @@
     /* Views */
     .view {
       display: none;
-      padding: 16px 18px 24px;
+      padding: 14px 18px 24px;
     }
 
     .view.active {
@@ -147,8 +147,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
 
     .field-label {
@@ -219,6 +219,46 @@
 
     .clear-btn.visible {
       display: inline-flex;
+    }
+
+    /* Recent Parties Chips */
+    .recent-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .recent-wrap.visible {
+      display: block;
+    }
+
+    .recent-list {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .recent-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .recent-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .recent-chip:active {
+      background: var(--surface-subtle);
     }
 
     /* Search Dropdown */
@@ -336,11 +376,57 @@
       color: var(--ink);
     }
 
-    /* Amount Inputs Grid */
-    .amt-grid {
+    /* Mode Selector Pills (Cash / Online / Cheque) */
+    .mode-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-pill {
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .mode-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .mode-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Dynamic Mode Input Stack */
+    .amt-stack {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+      margin-top: 12px;
+    }
+
+    .amt-stack:empty {
+      display: none;
+    }
+
+    .mode-block {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mode-block.visible {
+      display: flex;
     }
 
     .amt-row {
@@ -385,21 +471,15 @@
       font-weight: 400;
     }
 
-    /* Private optional fields (UTR / Cheque Date - never sent to WhatsApp) */
     .private-field {
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       background: var(--bg);
       border: 1px dashed var(--border-strong);
       border-radius: 9px;
-      margin-top: -2px;
-    }
-
-    .private-field.visible {
-      display: flex;
     }
 
     .private-label {
@@ -419,42 +499,124 @@
       text-align: right;
       font-family: inherit;
       outline: none;
-      padding: 6px 2px;
+      padding: 5px 2px;
     }
 
     .private-input::placeholder {
       color: var(--text-light);
     }
 
-    /* Compact Photo Attachment Row */
-    .photo-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Minimalist FamPay-Inspired Snap & Pay Strip */
+    .scan-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
+      align-items: stretch;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
-    .photo-bar-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
+    .snap-tile {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
 
-    .photo-btns {
+    .snap-tile:active {
+      transform: scale(0.98);
+      background: var(--ink-hover);
+    }
+
+    .snap-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .snap-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .snap-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 2px;
+    }
+
+    .scan-side {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gallery-tile {
+      flex: 1;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .gallery-tile:active {
+      transform: scale(0.97);
+    }
+
+    .filter-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .filter-toggle.on {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
     }
 
     .photo-preview {
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 12px;
-      padding: 8px 10px;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 9px 11px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -493,6 +655,13 @@
       color: var(--text-muted);
     }
 
+    .photo-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
     /* Caption Preview */
     .preview-box {
       background: var(--bg);
@@ -504,7 +673,7 @@
       line-height: 1.55;
       color: var(--ink);
       white-space: pre-wrap;
-      min-height: 76px;
+      min-height: 74px;
     }
 
     .preview-placeholder {
@@ -518,7 +687,7 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .btn-primary {
@@ -577,7 +746,7 @@
     }
 
     .helper-note {
-      margin-top: 10px;
+      margin-top: 9px;
       font-size: 12px;
       color: var(--text-muted);
       text-align: center;
@@ -620,7 +789,7 @@
     /* Summary Strip */
     .summary-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.35fr 0.65fr;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -641,11 +810,19 @@
     }
 
     .stat-val {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
       margin-top: 2px;
+    }
+
+    .stat-split {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
     }
 
     /* Log & Route List Items */
@@ -895,7 +1072,7 @@
       margin: 16px 0;
     }
 
-    /* Lightbox for viewing local photo */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -982,6 +1159,9 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
           </div>
+          <div id="recentWrap" class="recent-wrap">
+            <div id="recentList" class="recent-list"></div>
+          </div>
           <div id="partyDropdown" class="dropdown"></div>
         </div>
 
@@ -995,37 +1175,64 @@
       </section>
 
       <section class="card">
-        <span class="field-label">Payment Amount</span>
-        <div class="amt-grid">
-          <div class="amt-row">
-            <label class="amt-label" for="amtCash">Cash</label>
-            <input id="amtCash" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+        <span class="field-label">Select Mode</span>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-pill" data-mode="cash" type="button">Cash</button>
+          <button class="mode-pill" data-mode="online" type="button">Online</button>
+          <button class="mode-pill" data-mode="cheque" type="button">Cheque</button>
+        </div>
+
+        <div class="amt-stack" id="amtStack">
+          <div id="block-cash" class="mode-block">
+            <div class="amt-row">
+              <label class="amt-label" for="amtCash">Cash</label>
+              <input id="amtCash" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </div>
           </div>
 
-          <div class="amt-row">
-            <label class="amt-label" for="amtOnline">Online</label>
-            <input id="amtOnline" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
-          </div>
-          <div id="utrWrap" class="private-field">
-            <label class="private-label" for="utrInput">UTR (Private log)</label>
-            <input id="utrInput" class="private-input" type="text" placeholder="Optional" autocomplete="off" />
+          <div id="block-online" class="mode-block">
+            <div class="amt-row">
+              <label class="amt-label" for="amtOnline">Online</label>
+              <input id="amtOnline" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </div>
+            <div class="private-field">
+              <label class="private-label" for="utrInput">UTR (Private log)</label>
+              <input id="utrInput" class="private-input" type="text" placeholder="Optional" autocomplete="off" />
+            </div>
           </div>
 
-          <div class="amt-row">
-            <label class="amt-label" for="amtCheque">Cheque</label>
-            <input id="amtCheque" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
-          </div>
-          <div id="chequeDateWrap" class="private-field">
-            <label class="private-label" for="chequeDate">Cheque Date (Private)</label>
-            <input id="chequeDate" class="private-input" type="date" style="width:auto;" />
+          <div id="block-cheque" class="mode-block">
+            <div class="amt-row">
+              <label class="amt-label" for="amtCheque">Cheque</label>
+              <input id="amtCheque" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </div>
+            <div class="private-field">
+              <label class="private-label" for="chequeDate">Cheque Date (Private)</label>
+              <input id="chequeDate" class="private-input" type="date" style="width:auto;" />
+            </div>
           </div>
         </div>
 
-        <div class="photo-bar" id="photoBar">
-          <span class="photo-bar-label">Proof Photo (Optional)</span>
-          <div class="photo-btns">
-            <button id="cameraBtn" class="chip-btn" type="button">Camera</button>
-            <button id="galleryBtn" class="chip-btn" type="button">Gallery</button>
+        <!-- Minimalist Scan Tile + Gallery + Clear Scan Toggle -->
+        <div class="scan-row" id="photoBar">
+          <button id="cameraBtn" class="snap-tile" type="button">
+            <span class="snap-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <line x1="7" y1="12" x2="17" y2="12"/>
+              </svg>
+            </span>
+            <span>
+              <div class="snap-title">Snap &amp; Pay</div>
+              <div class="snap-sub">Click cheque or bill (auto-saves)</div>
+            </span>
+          </button>
+          <div class="scan-side">
+            <button id="galleryBtn" class="gallery-tile" type="button">Gallery</button>
+            <button id="clearScanToggle" class="filter-toggle on" type="button">Clear Scan: ON</button>
           </div>
           <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none;" />
           <input id="galleryInput" type="file" accept="image/*" style="display:none;" />
@@ -1035,22 +1242,25 @@
           <div class="photo-thumb-wrap">
             <img id="photoThumb" class="photo-thumb" alt="Proof" />
             <div>
-              <div class="photo-meta">Photo attached</div>
-              <div class="photo-sub" id="photoSizeLabel">Ready to share &amp; backup</div>
+              <div class="photo-meta">Proof attached</div>
+              <div class="photo-sub" id="photoSizeLabel">Ready to share</div>
             </div>
           </div>
-          <button id="removePhotoBtn" class="text-btn" type="button">Remove</button>
+          <div class="photo-actions">
+            <button id="savePhoneBtn" class="chip-btn" type="button">Save</button>
+            <button id="removePhotoBtn" class="text-btn" type="button">Remove</button>
+          </div>
         </div>
       </section>
 
       <section class="card">
         <span class="field-label">WhatsApp Caption</span>
-        <div id="captionPreview" class="preview-box"><span class="preview-placeholder">Select a party and enter amount.</span></div>
+        <div id="captionPreview" class="preview-box"><span class="preview-placeholder">Select party &amp; mode, then enter amount.</span></div>
         <div class="btn-row">
           <button id="primaryActionBtn" class="btn-primary" type="button" disabled>Copy &amp; Save</button>
           <button id="secondaryActionBtn" class="btn-secondary" type="button" disabled>WhatsApp</button>
         </div>
-        <div class="helper-note" id="actionHelperNote">Copy &amp; Save, then open WhatsApp group, click photo, and paste.</div>
+        <div class="helper-note" id="actionHelperNote">Copy &amp; Save, then paste in WhatsApp group.</div>
       </section>
     </main>
 
@@ -1060,10 +1270,12 @@
         <div class="stat-box">
           <div class="stat-label">Today</div>
           <div class="stat-val" id="statToday">0</div>
+          <div class="stat-split" id="statSplit">Cash 0 | Online 0 | Chq 0</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Pending Update</div>
+          <div class="stat-label">Pending</div>
           <div class="stat-val" id="statPending">0</div>
+          <div class="stat-split">Office update</div>
         </div>
       </div>
 
@@ -1145,7 +1357,7 @@
         </div>
         <div class="form-group">
           <label class="field-label" for="shopAreaInput">Area</label>
-          <input id="shopAreaInput" class="input" type="text" placeholder="e.g. Kothanur" required />
+          <input id="shopAreaInput" class="input" type="text" placeholder="e.g. Yelahanka" required />
         </div>
         <div class="form-group">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -1167,7 +1379,7 @@
         <button id="closeCloudBtn" class="text-btn" type="button">Close</button>
       </div>
       <div class="cloud-note">
-        Paste your free Google Apps Script Web App URL to save all logs &amp; photos to your Google Drive automatically (zero phone storage used after sync).
+        Paste your free Google Apps Script Web App URL to save all logs &amp; photos to Google Drive automatically (zero phone storage used after sync).
       </div>
       <div class="form-group">
         <label class="field-label" for="cloudUrlInput">Google Apps Script URL</label>
@@ -1209,10 +1421,12 @@
       const STORE_KEYS = {
         SHOPS: "rm_pay_shops_v8",
         LOGS: "rm_pay_logs_v8",
-        CLOUD_URL: "rm_pay_cloud_url_v9"
+        CLOUD_URL: "rm_pay_cloud_url_v9",
+        RECENT: "rm_pay_recent_v10",
+        CLEAR_SCAN: "rm_pay_clearscan_v10"
       };
 
-      // IndexedDB helper for temporary local photos (purged automatically after Drive upload)
+      // IndexedDB helper for temporary local photos (freed after Google Drive sync)
       const PhotoDB = {
         dbPromise: null,
         open() {
@@ -1274,9 +1488,12 @@
       // State
       let shops = loadShops();
       let logs = loadLogs();
+      let recentIds = loadRecent();
       let cloudUrl = localStorage.getItem(STORE_KEYS.CLOUD_URL) || "";
+      let clearScanEnabled = localStorage.getItem(STORE_KEYS.CLEAR_SCAN) !== "off";
       let selectedParty = null;
-      let attachedPhoto = null; // { dataUrl, blob, sizeKb }
+      let activeModes = new Set(); // "cash", "online", "cheque"
+      let attachedPhoto = null; // { dataUrl, blob, sizeKb, fromCamera }
       let currentView = "pay";
       let currentLogFilter = "all";
       let currentRouteDay = getTodayName();
@@ -1290,28 +1507,34 @@
       const partySearchBox = document.getElementById("partySearchBox");
       const partySearch = document.getElementById("partySearch");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const recentWrap = document.getElementById("recentWrap");
+      const recentList = document.getElementById("recentList");
       const partyDropdown = document.getElementById("partyDropdown");
       const selectedPartyCard = document.getElementById("selectedPartyCard");
       const spName = document.getElementById("spName");
       const spMeta = document.getElementById("spMeta");
       const changePartyBtn = document.getElementById("changePartyBtn");
 
+      const modeGrid = document.getElementById("modeGrid");
+      const blockCash = document.getElementById("block-cash");
+      const blockOnline = document.getElementById("block-online");
+      const blockCheque = document.getElementById("block-cheque");
       const amtCash = document.getElementById("amtCash");
       const amtOnline = document.getElementById("amtOnline");
-      const utrWrap = document.getElementById("utrWrap");
       const utrInput = document.getElementById("utrInput");
       const amtCheque = document.getElementById("amtCheque");
-      const chequeDateWrap = document.getElementById("chequeDateWrap");
       const chequeDate = document.getElementById("chequeDate");
 
       const photoBar = document.getElementById("photoBar");
       const cameraBtn = document.getElementById("cameraBtn");
       const galleryBtn = document.getElementById("galleryBtn");
+      const clearScanToggle = document.getElementById("clearScanToggle");
       const cameraInput = document.getElementById("cameraInput");
       const galleryInput = document.getElementById("galleryInput");
       const photoPreview = document.getElementById("photoPreview");
       const photoThumb = document.getElementById("photoThumb");
       const photoSizeLabel = document.getElementById("photoSizeLabel");
+      const savePhoneBtn = document.getElementById("savePhoneBtn");
       const removePhotoBtn = document.getElementById("removePhotoBtn");
 
       const captionPreview = document.getElementById("captionPreview");
@@ -1320,6 +1543,7 @@
       const actionHelperNote = document.getElementById("actionHelperNote");
 
       const statToday = document.getElementById("statToday");
+      const statSplit = document.getElementById("statSplit");
       const statPending = document.getElementById("statPending");
       const logFilters = document.getElementById("logFilters");
       const logSearch = document.getElementById("logSearch");
@@ -1384,6 +1608,24 @@
         localStorage.setItem(STORE_KEYS.LOGS, JSON.stringify(logs));
       }
 
+      function loadRecent() {
+        try {
+          const raw = localStorage.getItem(STORE_KEYS.RECENT);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed.slice(0, 4);
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function pushRecent(shopId) {
+        if (!shopId) return;
+        recentIds = [shopId, ...recentIds.filter((id) => id !== shopId)].slice(0, 4);
+        localStorage.setItem(STORE_KEYS.RECENT, JSON.stringify(recentIds));
+        renderRecentChips();
+      }
+
       // Formatting Helpers
       function getTodayName() {
         const idx = new Date().getDay();
@@ -1415,6 +1657,20 @@
         return day + " " + mon + ", " + time;
       }
 
+      function buildPhotoFilename() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mon = d.toLocaleString("en-IN", { month: "short" });
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        const code = selectedParty ? (selectedParty.code || "RM").replace(/[^a-zA-Z0-9_-]/g, "") : "RM";
+        const total = parseAmount(amtCash.value) + parseAmount(amtOnline.value) + parseAmount(amtCheque.value);
+        if (total > 0) {
+          return code + "_" + Math.round(total) + "_" + dd + mon + ".jpg";
+        }
+        return code + "_" + dd + mon + "_" + hh + mm + ".jpg";
+      }
+
       function escapeHtml(str) {
         return String(str || "")
           .replace(/&/g, "&amp;")
@@ -1428,39 +1684,68 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
       }
 
-      async function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(text);
-            return true;
-          } catch (e) {}
-        }
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
+      // Synchronous clipboard copy (preserves transient user activation for Web Share!)
+      function copyTextSync(text) {
         let ok = false;
         try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
           ok = document.execCommand("copy");
+          document.body.removeChild(ta);
         } catch (e) {}
-        document.body.removeChild(ta);
+        if (!ok && navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => {});
+          return true;
+        }
         return ok;
       }
 
-      // Image compression (crisp ~100-140KB JPEG for fast Drive upload & zero phone bloat)
-      function compressImageFile(file) {
+      function downloadBlobToGallery(blob, filename) {
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Clear Scan toggle UI
+      function renderClearScanToggle() {
+        clearScanToggle.classList.toggle("on", clearScanEnabled);
+        clearScanToggle.textContent = clearScanEnabled ? "Clear Scan: ON" : "Clear Scan: OFF";
+      }
+
+      clearScanToggle.addEventListener("click", () => {
+        clearScanEnabled = !clearScanEnabled;
+        localStorage.setItem(STORE_KEYS.CLEAR_SCAN, clearScanEnabled ? "on" : "off");
+        renderClearScanToggle();
+        showToast(clearScanEnabled ? "Clear Scan filter ON" : "Original photo mode");
+      });
+
+      // Image compression + optional subtle Clear Scan enhancement (crisp ~110-150KB JPEG)
+      function compressImageFile(file, applyClearScan) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-              const maxSide = 1280;
+              const maxSide = 1400;
               let w = img.width;
               let h = img.height;
               if (w > maxSide || h > maxSide) {
@@ -1478,15 +1763,19 @@
               const ctx = canvas.getContext("2d");
               ctx.fillStyle = "#FFFFFF";
               ctx.fillRect(0, 0, w, h);
+              if (applyClearScan && "filter" in ctx) {
+                ctx.filter = "contrast(1.16) brightness(1.04) saturate(1.06)";
+              }
               ctx.drawImage(img, 0, 0, w, h);
-              const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+              ctx.filter = "none";
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
               canvas.toBlob(
                 (blob) => {
                   const sizeKb = Math.max(1, Math.round((blob ? blob.size : dataUrl.length * 0.75) / 1024));
                   resolve({ dataUrl, blob, sizeKb });
                 },
                 "image/jpeg",
-                0.72
+                0.78
               );
             };
             img.onerror = reject;
@@ -1497,17 +1786,29 @@
         });
       }
 
-      async function handlePhotoPick(file) {
+      async function handlePhotoPick(file, fromCamera) {
         if (!file) return;
         try {
-          showToast("Compressing photo...");
-          const compressed = await compressImageFile(file);
-          attachedPhoto = compressed;
+          showToast(fromCamera ? "Processing & saving..." : "Attaching photo...");
+          const compressed = await compressImageFile(file, clearScanEnabled);
+          attachedPhoto = { ...compressed, fromCamera };
           photoThumb.src = compressed.dataUrl;
-          photoSizeLabel.textContent = compressed.sizeKb + " KB  |  Ready to share";
+
+          // Auto-save snapped camera photo to phone Downloads (visible in Gallery)
+          let savedMsg = compressed.sizeKb + " KB  |  Ready to share";
+          if (fromCamera && compressed.blob) {
+            const fname = buildPhotoFilename();
+            const saved = downloadBlobToGallery(compressed.blob, fname);
+            if (saved) {
+              savedMsg = compressed.sizeKb + " KB  |  Saved to Gallery";
+            }
+          }
+
+          photoSizeLabel.textContent = savedMsg;
           photoBar.style.display = "none";
           photoPreview.classList.add("visible");
           updatePreview();
+          showToast(fromCamera ? "Saved to Gallery & attached" : "Photo attached");
         } catch (err) {
           showToast("Could not load photo");
         }
@@ -1519,15 +1820,21 @@
         cameraInput.value = "";
         galleryInput.value = "";
         photoPreview.classList.remove("visible");
-        photoBar.style.display = "flex";
+        photoBar.style.display = "grid";
         updatePreview();
       }
 
       cameraBtn.addEventListener("click", () => cameraInput.click());
       galleryBtn.addEventListener("click", () => galleryInput.click());
-      cameraInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0]));
-      galleryInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0]));
+      cameraInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0], true));
+      galleryInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0], false));
       removePhotoBtn.addEventListener("click", clearAttachedPhoto);
+      savePhoneBtn.addEventListener("click", () => {
+        if (attachedPhoto && attachedPhoto.blob) {
+          downloadBlobToGallery(attachedPhoto.blob, buildPhotoFilename());
+          showToast("Saved to Gallery / Downloads");
+        }
+      });
       photoThumb.addEventListener("click", () => {
         if (attachedPhoto && attachedPhoto.dataUrl) openLightbox(attachedPhoto.dataUrl);
       });
@@ -1549,42 +1856,71 @@
         }
       });
 
-      // Exact Clean WhatsApp Caption Builder (NO UTR, NO Cheque Date in WhatsApp)
+      // Mode Pills Toggle Logic
+      function renderModes() {
+        modeGrid.querySelectorAll(".mode-pill").forEach((btn) => {
+          btn.classList.toggle("active", activeModes.has(btn.dataset.mode));
+        });
+        blockCash.classList.toggle("visible", activeModes.has("cash"));
+        blockOnline.classList.toggle("visible", activeModes.has("online"));
+        blockCheque.classList.toggle("visible", activeModes.has("cheque"));
+        updatePreview();
+      }
+
+      modeGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".mode-pill");
+        if (!btn) return;
+        const mode = btn.dataset.mode;
+        if (activeModes.has(mode)) {
+          activeModes.delete(mode);
+          if (mode === "cash") amtCash.value = "";
+          if (mode === "online") { amtOnline.value = ""; utrInput.value = ""; }
+          if (mode === "cheque") { amtCheque.value = ""; chequeDate.value = ""; }
+          renderModes();
+        } else {
+          activeModes.add(mode);
+          renderModes();
+          if (mode === "cash") amtCash.focus();
+          if (mode === "online") amtOnline.focus();
+          if (mode === "cheque") amtCheque.focus();
+        }
+      });
+
+      // Exact Clean WhatsApp Caption Builder
+      // Format:
+      // Party: Store Name | Area
+      // Code: 001265
+      // Cash: 2,595   (only filled modes; NO "Amount:", NO "Area:", NO UTR, NO Cheque Date)
       function buildPaymentData() {
         if (!selectedParty) return null;
-        const cash = parseAmount(amtCash.value);
-        const online = parseAmount(amtOnline.value);
-        const cheque = parseAmount(amtCheque.value);
+        const cash = activeModes.has("cash") ? parseAmount(amtCash.value) : 0;
+        const online = activeModes.has("online") ? parseAmount(amtOnline.value) : 0;
+        const cheque = activeModes.has("cheque") ? parseAmount(amtCheque.value) : 0;
         const total = Math.round((cash + online + cheque) * 100) / 100;
         if (total <= 0) return null;
 
         const utr = online > 0 ? utrInput.value.trim() : "";
         const cDate = cheque > 0 ? formatChequeDate(chequeDate.value) : "";
 
-        const modes = [];
-        if (cash > 0) modes.push({ key: "Cash", amount: cash });
-        if (online > 0) modes.push({ key: "Online", amount: online });
-        if (cheque > 0) modes.push({ key: "Cheque", amount: cheque });
+        const areaText = (selectedParty.area || "").trim();
+        const partyLine = areaText
+          ? "Party: " + selectedParty.name + " | " + areaText
+          : "Party: " + selectedParty.name;
 
         const lines = [
-          "Party: " + selectedParty.name,
+          partyLine,
           "Code: " + (selectedParty.code || "NEW")
         ];
 
-        if (modes.length === 1) {
-          lines.push("Amount: " + formatINR(total) + " " + modes[0].key);
-        } else {
-          lines.push("Amount: " + formatINR(total));
-          modes.forEach((m) => {
-            lines.push(m.key + ": " + formatINR(m.amount));
-          });
-        }
+        if (cash > 0) lines.push("Cash: " + formatINR(cash));
+        if (online > 0) lines.push("Online: " + formatINR(online));
+        if (cheque > 0) lines.push("Cheque: " + formatINR(cheque));
 
         return {
           partyId: selectedParty.id,
           partyName: selectedParty.name,
           code: selectedParty.code || "NEW",
-          area: selectedParty.area || "",
+          area: areaText,
           cash,
           online,
           cheque,
@@ -1596,11 +1932,6 @@
       }
 
       function updatePreview() {
-        const onlineVal = parseAmount(amtOnline.value);
-        const chequeVal = parseAmount(amtCheque.value);
-        utrWrap.classList.toggle("visible", onlineVal > 0);
-        chequeDateWrap.classList.toggle("visible", chequeVal > 0);
-
         const data = buildPaymentData();
         const hasPhoto = Boolean(attachedPhoto);
 
@@ -1611,11 +1942,11 @@
         } else {
           primaryActionBtn.textContent = "Copy & Save";
           secondaryActionBtn.textContent = "WhatsApp";
-          actionHelperNote.textContent = "Copy & Save, then open WhatsApp group, click photo, and paste.";
+          actionHelperNote.textContent = "Copy & Save, then paste in WhatsApp group.";
         }
 
         if (!data) {
-          captionPreview.innerHTML = '<span class="preview-placeholder">Select a party and enter amount.</span>';
+          captionPreview.innerHTML = '<span class="preview-placeholder">Select party &amp; mode, then enter amount.</span>';
           primaryActionBtn.disabled = true;
           secondaryActionBtn.disabled = true;
           return;
@@ -1625,6 +1956,30 @@
         primaryActionBtn.disabled = false;
         secondaryActionBtn.disabled = false;
       }
+
+      // Recent Party Chips
+      function renderRecentChips() {
+        const valid = recentIds
+          .map((id) => shops.find((s) => s.id === id))
+          .filter(Boolean);
+        if (!valid.length || selectedParty) {
+          recentWrap.classList.remove("visible");
+          return;
+        }
+        recentList.innerHTML = valid.map((s) =>
+          '<button class="recent-chip" type="button" data-recent-id="' + escapeHtml(s.id) + '">' +
+            escapeHtml(s.name) + (s.area ? ' | ' + escapeHtml(s.area) : '') +
+          '</button>'
+        ).join("");
+        recentWrap.classList.add("visible");
+      }
+
+      recentList.addEventListener("click", (e) => {
+        const btn = e.target.closest(".recent-chip");
+        if (!btn) return;
+        const found = shops.find((s) => s.id === btn.dataset.recentId);
+        if (found) selectParty(found);
+      });
 
       // Party Search & Selection
       function renderPartyDropdown(query) {
@@ -1670,11 +2025,11 @@
         selectedParty = shop;
         partySearchBox.style.display = "none";
         selectedPartyCard.classList.add("visible");
-        spName.textContent = shop.name;
-        spMeta.textContent = (shop.code || "NEW") + "  |  " + shop.area;
+        spName.textContent = shop.area ? (shop.name + " | " + shop.area) : shop.name;
+        spMeta.textContent = "Code: " + (shop.code || "NEW") + "  |  " + (shop.day || "");
         partyDropdown.classList.remove("open");
+        recentWrap.classList.remove("visible");
         updatePreview();
-        amtCash.focus();
       }
 
       function clearSelectedParty() {
@@ -1683,6 +2038,7 @@
         partySearchBox.style.display = "block";
         partySearch.value = "";
         clearSearchBtn.classList.remove("visible");
+        renderRecentChips();
         updatePreview();
         partySearch.focus();
       }
@@ -1725,8 +2081,8 @@
         el.addEventListener("change", updatePreview);
       });
 
-      // Save entry + optional photo + background Cloud sync
-      async function saveEntryAndReset(data, photoObj) {
+      // Save entry synchronously to localStorage, persist photo to IndexedDB in background
+      function commitEntryAndReset(data, photoObj) {
         const entry = {
           id: "L" + Date.now(),
           ts: Date.now(),
@@ -1737,82 +2093,85 @@
           synced: false
         };
 
-        if (photoObj && photoObj.dataUrl) {
-          await PhotoDB.put(entry.id, photoObj.dataUrl);
-        }
-
         logs.unshift(entry);
         saveLogs();
+        pushRecent(data.partyId);
 
-        // Reset Pay form inputs
+        if (photoObj && photoObj.dataUrl) {
+          PhotoDB.put(entry.id, photoObj.dataUrl).then(() => {
+            if (cloudUrl && navigator.onLine) syncSingleEntry(entry);
+          });
+        } else if (cloudUrl && navigator.onLine) {
+          syncSingleEntry(entry);
+        }
+
+        // Reset Pay inputs cleanly
         amtCash.value = "";
         amtOnline.value = "";
         utrInput.value = "";
         amtCheque.value = "";
         chequeDate.value = "";
+        activeModes.clear();
+        renderModes();
         clearAttachedPhoto();
         updateHeader();
-
-        // Sync silently to Google Drive if configured and online
-        if (cloudUrl && navigator.onLine) {
-          syncSingleEntry(entry);
-        }
         return entry;
       }
 
       // Primary Action: Share Photo & Save (if photo attached) OR Copy & Save
-      primaryActionBtn.addEventListener("click", async () => {
+      primaryActionBtn.addEventListener("click", () => {
         const data = buildPaymentData();
         if (!data) return;
         const photoCopy = attachedPhoto ? { ...attachedPhoto } : null;
 
-        await copyText(data.caption);
+        // Copy caption synchronously BEFORE share so user activation stays 100% intact
+        copyTextSync(data.caption);
 
         if (photoCopy && photoCopy.blob && navigator.share) {
           const safeCode = (data.code || "RM").replace(/[^a-zA-Z0-9_-]/g, "");
-          const file = new File([photoCopy.blob], safeCode + "_" + data.total + ".jpg", { type: "image/jpeg" });
+          const file = new File([photoCopy.blob], safeCode + "_" + Math.round(data.total) + ".jpg", { type: "image/jpeg" });
           const canShareFiles = navigator.canShare ? navigator.canShare({ files: [file] }) : true;
 
-          // Save entry before opening share sheet so data is never lost
-          await saveEntryAndReset(data, photoCopy);
+          // Save synchronously before share sheet opens
+          commitEntryAndReset(data, photoCopy);
 
           if (canShareFiles) {
-            try {
-              await navigator.share({
-                files: [file],
-                text: data.caption
-              });
+            navigator.share({
+              files: [file],
+              text: data.caption
+            }).then(() => {
               showToast("Shared & saved");
-              return;
-            } catch (err) {
+            }).catch((err) => {
               if (err && err.name === "AbortError") {
                 showToast("Saved & caption copied");
-                return;
+              } else {
+                showToast("Saved & caption copied — paste in WhatsApp");
               }
-            }
+            });
+            return;
           }
           showToast("Saved & caption copied — paste in WhatsApp");
           return;
         }
 
-        await saveEntryAndReset(data, photoCopy);
+        commitEntryAndReset(data, photoCopy);
         showToast("Copied & saved — paste in WhatsApp");
       });
 
       // Secondary Action: Copy Only (when photo attached) OR Direct WhatsApp text
-      secondaryActionBtn.addEventListener("click", async () => {
+      secondaryActionBtn.addEventListener("click", () => {
         const data = buildPaymentData();
         if (!data) return;
         const photoCopy = attachedPhoto ? { ...attachedPhoto } : null;
 
         if (photoCopy) {
-          await copyText(data.caption);
-          await saveEntryAndReset(data, photoCopy);
+          copyTextSync(data.caption);
+          commitEntryAndReset(data, photoCopy);
           showToast("Copied & saved");
           return;
         }
 
-        await saveEntryAndReset(data, null);
+        commitEntryAndReset(data, null);
         const url = "https://wa.me/?text=" + encodeURIComponent(data.caption);
         window.open(url, "_blank");
       });
@@ -1843,7 +2202,7 @@
               if (json.photoUrl) {
                 logs[idx].photoUrl = json.photoUrl;
                 logs[idx].hasLocalPhoto = false;
-                await PhotoDB.del(entry.id); // Free phone storage!
+                await PhotoDB.del(entry.id);
               }
               saveLogs();
               if (currentView === "log") renderLog();
@@ -1937,12 +2296,27 @@
       function renderLog() {
         const now = new Date();
         const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        const todayTotal = logs
-          .filter((l) => l.ts >= startOfToday)
-          .reduce((sum, l) => sum + (l.total || 0), 0);
+        let todayTotal = 0;
+        let todayCash = 0;
+        let todayOnline = 0;
+        let todayCheque = 0;
+
+        logs.forEach((l) => {
+          if (l.ts >= startOfToday) {
+            todayTotal += Number(l.total) || 0;
+            todayCash += Number(l.cash) || 0;
+            todayOnline += Number(l.online) || 0;
+            todayCheque += Number(l.cheque) || 0;
+          }
+        });
+
         const pendingCount = logs.filter((l) => !l.updated).length;
 
         statToday.textContent = formatINR(todayTotal);
+        statSplit.textContent =
+          "Cash " + formatINR(todayCash) +
+          "  |  Online " + formatINR(todayOnline) +
+          "  |  Chq " + formatINR(todayCheque);
         statPending.textContent = String(pendingCount);
 
         const q = (logSearch.value || "").trim().toLowerCase();
@@ -1952,6 +2326,7 @@
           if (q) {
             return (l.partyName || "").toLowerCase().includes(q) ||
                    (l.code || "").toLowerCase().includes(q) ||
+                   (l.area || "").toLowerCase().includes(q) ||
                    (l.utr || "").toLowerCase().includes(q);
           }
           return true;
@@ -1989,11 +2364,13 @@
             photoBtn = '<button class="chip-btn" data-action="photo" type="button">Photo</button>';
           }
 
+          const titleText = l.area ? (l.partyName + " | " + l.area) : l.partyName;
+
           return (
             '<div class="list-item" data-log-id="' + escapeHtml(l.id) + '">' +
               '<div class="list-top">' +
                 '<div>' +
-                  '<div class="item-title">' + escapeHtml(l.partyName) + lagBadge + syncBadge + '</div>' +
+                  '<div class="item-title">' + escapeHtml(titleText) + lagBadge + syncBadge + '</div>' +
                   '<div class="item-sub">' + escapeHtml(l.code) + ' &middot; ' + escapeHtml(formatLogDate(l.ts)) + '</div>' +
                 '</div>' +
                 '<div class="item-amount">' + formatINR(l.total) + '</div>' +
@@ -2040,7 +2417,7 @@
           renderLog();
           cloudPostSimple({ action: "toggle", id, updated: logs[idx].updated });
         } else if (action === "copy") {
-          await copyText(logs[idx].caption);
+          copyTextSync(logs[idx].caption);
           showToast("Caption copied");
         } else if (action === "photo") {
           const localData = await PhotoDB.get(id);
@@ -2118,12 +2495,7 @@
           logs
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "rm_pay_backup_" + new Date().toISOString().slice(0, 10) + ".json";
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadBlobToGallery(blob, "rm_pay_backup_" + new Date().toISOString().slice(0, 10) + ".json");
         showToast("Backup downloaded");
       });
 
@@ -2378,6 +2750,9 @@
       }
 
       // Initial render & background sync if connected
+      renderClearScanToggle();
+      renderRecentChips();
+      renderModes();
       updateHeader();
       renderRoute();
       if (cloudUrl && navigator.onLine) {
