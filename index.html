@@ -430,51 +430,24 @@
       margin-top: 2px;
     }
 
-    .scan-side {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
     .gallery-tile {
-      flex: 1;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 12px;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
 
     .gallery-tile:active {
       transform: scale(0.97);
-    }
-
-    .filter-toggle {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .filter-toggle.on {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green-text);
     }
 
     .photo-preview {
@@ -1127,7 +1100,7 @@
         </div>
       </section>
 
-      <!-- 2. SNAP & PAY (ABOVE MODES) -->
+      <!-- 2. SNAP & PAY (ABOVE MODES, ZERO POPUP) -->
       <section class="card">
         <div class="scan-row" id="photoBar">
           <button id="cameraBtn" class="snap-tile" type="button">
@@ -1142,13 +1115,10 @@
             </span>
             <span>
               <div class="snap-title">Snap &amp; Pay</div>
-              <div class="snap-sub">Click cheque or bill (auto-saves)</div>
+              <div class="snap-sub">Click cheque or bill</div>
             </span>
           </button>
-          <div class="scan-side">
-            <button id="galleryBtn" class="gallery-tile" type="button">Gallery</button>
-            <button id="clearScanToggle" class="filter-toggle on" type="button">Clear Scan: ON</button>
-          </div>
+          <button id="galleryBtn" class="gallery-tile" type="button">Gallery</button>
           <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none;" />
           <input id="galleryInput" type="file" accept="image/*" style="display:none;" />
         </div>
@@ -1371,11 +1341,10 @@
         SHOPS: "rm_pay_shops_v8",
         LOGS: "rm_pay_logs_v8",
         CLOUD_URL: "rm_pay_cloud_url_v9",
-        RECENT: "rm_pay_recent_v10",
-        CLEAR_SCAN: "rm_pay_clearscan_v10"
+        RECENT: "rm_pay_recent_v10"
       };
 
-      // IndexedDB helper for temporary local photos (freed after Google Drive sync)
+      // IndexedDB helper for local photos (freed after Google Drive sync)
       const PhotoDB = {
         dbPromise: null,
         open() {
@@ -1439,10 +1408,9 @@
       let logs = loadLogs();
       let recentIds = loadRecent();
       let cloudUrl = localStorage.getItem(STORE_KEYS.CLOUD_URL) || "";
-      let clearScanEnabled = localStorage.getItem(STORE_KEYS.CLEAR_SCAN) !== "off";
       let selectedParty = null;
       let activeModes = new Set(); // "cash", "online", "cheque"
-      let attachedPhoto = null; // { dataUrl, blob, sizeKb, fromCamera }
+      let attachedPhoto = null; // { dataUrl, blob, sizeKb }
       let currentView = "pay";
       let currentLogFilter = "all";
       let currentRouteDay = getTodayName();
@@ -1476,7 +1444,6 @@
       const photoBar = document.getElementById("photoBar");
       const cameraBtn = document.getElementById("cameraBtn");
       const galleryBtn = document.getElementById("galleryBtn");
-      const clearScanToggle = document.getElementById("clearScanToggle");
       const cameraInput = document.getElementById("cameraInput");
       const galleryInput = document.getElementById("galleryInput");
       const photoPreview = document.getElementById("photoPreview");
@@ -1626,10 +1593,10 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
 
-      // Synchronous clipboard copy (preserves transient user activation for Web Share!)
+      // Synchronous clipboard copy (keeps user gesture alive for Web Share)
       function copyTextSync(text) {
         let ok = false;
         try {
@@ -1651,7 +1618,7 @@
         return ok;
       }
 
-      function downloadBlobToGallery(blob, filename) {
+      function downloadBlobManual(blob, filename) {
         try {
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
@@ -1667,21 +1634,8 @@
         }
       }
 
-      // Clear Scan toggle UI
-      function renderClearScanToggle() {
-        clearScanToggle.classList.toggle("on", clearScanEnabled);
-        clearScanToggle.textContent = clearScanEnabled ? "Clear Scan: ON" : "Clear Scan: OFF";
-      }
-
-      clearScanToggle.addEventListener("click", () => {
-        clearScanEnabled = !clearScanEnabled;
-        localStorage.setItem(STORE_KEYS.CLEAR_SCAN, clearScanEnabled ? "on" : "off");
-        renderClearScanToggle();
-        showToast(clearScanEnabled ? "Clear Scan filter ON" : "Original photo mode");
-      });
-
-      // Image compression + optional subtle Clear Scan enhancement (crisp ~150-260KB JPEG)
-      function compressImageFile(file, applyClearScan) {
+      // Clean image compression (original natural look, ~120-200KB JPEG, zero popups)
+      function compressImageFile(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
@@ -1705,19 +1659,15 @@
               const ctx = canvas.getContext("2d");
               ctx.fillStyle = "#FFFFFF";
               ctx.fillRect(0, 0, w, h);
-              if (applyClearScan && "filter" in ctx) {
-                ctx.filter = "contrast(1.16) brightness(1.04) saturate(1.06)";
-              }
               ctx.drawImage(img, 0, 0, w, h);
-              ctx.filter = "none";
-              const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
               canvas.toBlob(
                 (blob) => {
                   const sizeKb = Math.max(1, Math.round((blob ? blob.size : dataUrl.length * 0.75) / 1024));
                   resolve({ dataUrl, blob, sizeKb });
                 },
                 "image/jpeg",
-                0.75
+                0.78
               );
             };
             img.onerror = reject;
@@ -1728,28 +1678,16 @@
         });
       }
 
-      async function handlePhotoPick(file, fromCamera) {
+      async function handlePhotoPick(file) {
         if (!file) return;
         try {
-          showToast(fromCamera ? "Processing & saving..." : "Attaching photo...");
-          const compressed = await compressImageFile(file, clearScanEnabled);
-          attachedPhoto = { ...compressed, fromCamera };
+          const compressed = await compressImageFile(file);
+          attachedPhoto = compressed;
           photoThumb.src = compressed.dataUrl;
-
-          let savedMsg = compressed.sizeKb + " KB  |  Ready to share";
-          if (fromCamera && compressed.blob) {
-            const fname = buildPhotoFilename();
-            const saved = downloadBlobToGallery(compressed.blob, fname);
-            if (saved) {
-              savedMsg = compressed.sizeKb + " KB  |  Saved to Gallery";
-            }
-          }
-
-          photoSizeLabel.textContent = savedMsg;
+          photoSizeLabel.textContent = compressed.sizeKb + " KB  |  Ready to share";
           photoBar.style.display = "none";
           photoPreview.classList.add("visible");
           updatePreview();
-          showToast(fromCamera ? "Saved to Gallery & attached" : "Photo attached");
         } catch (err) {
           showToast("Could not load photo");
         }
@@ -1767,13 +1705,12 @@
 
       cameraBtn.addEventListener("click", () => cameraInput.click());
       galleryBtn.addEventListener("click", () => galleryInput.click());
-      cameraInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0], true));
-      galleryInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0], false));
+      cameraInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0]));
+      galleryInput.addEventListener("change", (e) => handlePhotoPick(e.target.files[0]));
       removePhotoBtn.addEventListener("click", clearAttachedPhoto);
       savePhoneBtn.addEventListener("click", () => {
         if (attachedPhoto && attachedPhoto.blob) {
-          downloadBlobToGallery(attachedPhoto.blob, buildPhotoFilename());
-          showToast("Saved to Gallery / Downloads");
+          downloadBlobManual(attachedPhoto.blob, buildPhotoFilename());
         }
       });
       photoThumb.addEventListener("click", () => {
@@ -1828,11 +1765,7 @@
         }
       });
 
-      // Exact Clean WhatsApp Caption Builder
-      // Format:
-      // Party: Store Name | Area
-      // Code: 001265
-      // Cash: 2,595   (only filled modes)
+      // Clean WhatsApp Caption Builder
       function buildPaymentData() {
         if (!selectedParty) return null;
         const cash = activeModes.has("cash") ? parseAmount(amtCash.value) : 0;
@@ -1863,8 +1796,6 @@
           cash,
           online,
           cheque,
-          utr: "",
-          chequeDate: "",
           total,
           caption: lines.join("\n")
         };
@@ -2044,7 +1975,6 @@
           syncSingleEntry(entry);
         }
 
-        // Reset Pay inputs cleanly
         amtCash.value = "";
         amtOnline.value = "";
         amtCheque.value = "";
@@ -2424,7 +2354,7 @@
           logs
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        downloadBlobToGallery(blob, "rm_pay_backup_" + new Date().toISOString().slice(0, 10) + ".json");
+        downloadBlobManual(blob, "rm_pay_backup_" + new Date().toISOString().slice(0, 10) + ".json");
         showToast("Backup downloaded");
       });
 
@@ -2679,7 +2609,6 @@
       }
 
       // Initial render & background sync if connected
-      renderClearScanToggle();
       renderRecentChips();
       renderModes();
       updateHeader();
