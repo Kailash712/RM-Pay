@@ -18,11 +18,11 @@
       --surface-subtle: #F3F4F6;
       --border: #E5E7EB;
       --border-strong: #D1D5DB;
-      --text: #111827;
+      --text: #0A0A0A;
       --text-muted: #6B7280;
       --text-light: #9CA3AF;
-      --ink: #111111;
-      --ink-hover: #262626;
+      --ink: #000000;
+      --ink-hover: #141414;
       --green-bg: #ECFDF5;
       --green-text: #065F46;
       --green-border: #A7F3D0;
@@ -66,14 +66,14 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(250, 250, 250, 0.92);
+      background: rgba(250, 250, 250, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       padding: 16px 18px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.75);
     }
 
     .brand {
@@ -98,7 +98,7 @@
     .header-action {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 7px 12px;
@@ -106,13 +106,19 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       text-decoration: none;
       transition: transform 0.12s ease, background 0.12s ease;
     }
 
+    .header-action.icon-only {
+      padding: 7px 10px;
+      gap: 5px;
+    }
+
     .header-action:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
       background: var(--surface-subtle);
     }
 
@@ -376,7 +382,7 @@
       color: var(--ink);
     }
 
-    /* Minimalist Snap & Pay Card (Above Modes) */
+    /* Pure Black Snap & Pay Card */
     .scan-row {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -433,7 +439,7 @@
     .gallery-tile {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--ink);
       border-radius: 12px;
       padding: 0 18px;
       font-size: 13px;
@@ -652,7 +658,7 @@
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
@@ -685,13 +691,25 @@
     }
 
     /* Pills & Filters */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .pill-bar {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
+      padding-bottom: 2px;
       scrollbar-width: none;
+    }
+
+    .pill-bar.standalone {
+      margin-bottom: 12px;
+      padding-bottom: 4px;
     }
 
     .pill-bar::-webkit-scrollbar {
@@ -716,6 +734,69 @@
       background: var(--ink);
       border-color: var(--ink);
       color: #FFFFFF;
+    }
+
+    /* Compact Date Picker Pill in Log */
+    .date-filter-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .date-pill-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .date-pill-wrap.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .date-native-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .date-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .date-clear-btn.visible {
+      display: inline-flex;
     }
 
     /* Summary Strip */
@@ -821,7 +902,7 @@
     .chip-btn {
       background: var(--surface-subtle);
       border: 1px solid transparent;
-      color: var(--text);
+      color: var(--ink);
       border-radius: 8px;
       padding: 6px 11px;
       font-size: 12px;
@@ -830,13 +911,20 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
       text-decoration: none;
       transition: transform 0.1s ease;
     }
 
     .chip-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
+    }
+
+    .chip-btn.icon-sq {
+      width: 32px;
+      height: 30px;
+      padding: 0;
     }
 
     .chip-btn.dark {
@@ -848,12 +936,14 @@
       background: var(--surface);
       border-color: var(--border-strong);
       color: var(--text-muted);
+      min-width: 72px;
     }
 
     .chip-btn.status-done {
       background: var(--green-bg);
       border-color: var(--green-border);
       color: var(--green-text);
+      min-width: 72px;
     }
 
     .badge {
@@ -903,7 +993,7 @@
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
@@ -941,7 +1031,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(17, 24, 39, 0.42);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -997,41 +1087,76 @@
       margin: 16px 0;
     }
 
-    /* Lightbox */
+    /* Zoomable Photo Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(17, 17, 17, 0.94);
+      background: rgba(0, 0, 0, 0.96);
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: space-between;
+      padding: 16px 14px calc(18px + var(--safe-bottom));
     }
 
     .lightbox.open {
       display: flex;
     }
 
-    .lightbox img {
-      max-width: 100%;
-      max-height: 80dvh;
-      border-radius: 10px;
-      object-fit: contain;
+    .lightbox-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      position: relative;
     }
 
-    .lightbox-close {
-      margin-top: 16px;
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      z-index: 2;
+    }
+
+    .lb-btn {
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
-      padding: 9px 20px;
+      padding: 8px 15px;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
+      min-width: 42px;
+    }
+
+    .lb-btn:active {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .lb-btn.close {
+      background: #FFFFFF;
+      color: #000000;
+      border-color: #FFFFFF;
+      padding: 8px 20px;
     }
 
     /* Toast */
@@ -1100,7 +1225,7 @@
         </div>
       </section>
 
-      <!-- 2. SNAP & PAY (ABOVE MODES, ZERO POPUP) -->
+      <!-- 2. SNAP & PAY -->
       <section class="card">
         <div class="scan-row" id="photoBar">
           <button id="cameraBtn" class="snap-tile" type="button">
@@ -1128,7 +1253,7 @@
             <img id="photoThumb" class="photo-thumb" alt="Proof" />
             <div>
               <div class="photo-meta">Proof attached</div>
-              <div class="photo-sub" id="photoSizeLabel">Ready to share</div>
+              <div class="photo-sub" id="photoSizeLabel">Tap photo to zoom</div>
             </div>
           </div>
           <div class="photo-actions">
@@ -1138,7 +1263,7 @@
         </div>
       </section>
 
-      <!-- 3. SELECT MODE (CASH / ONLINE / CHEQUE) -->
+      <!-- 3. SELECT MODE -->
       <section class="card">
         <span class="field-label">Select Mode</span>
         <div class="mode-grid" id="modeGrid">
@@ -1151,21 +1276,21 @@
           <div id="block-cash" class="mode-block">
             <div class="amt-row">
               <label class="amt-label" for="amtCash">Cash</label>
-              <input id="amtCash" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+              <input id="amtCash" class="amt-input" type="text" inputmode="decimal" placeholder="₹0" autocomplete="off" />
             </div>
           </div>
 
           <div id="block-online" class="mode-block">
             <div class="amt-row">
               <label class="amt-label" for="amtOnline">Online</label>
-              <input id="amtOnline" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+              <input id="amtOnline" class="amt-input" type="text" inputmode="decimal" placeholder="₹0" autocomplete="off" />
             </div>
           </div>
 
           <div id="block-cheque" class="mode-block">
             <div class="amt-row">
               <label class="amt-label" for="amtCheque">Cheque</label>
-              <input id="amtCheque" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+              <input id="amtCheque" class="amt-input" type="text" inputmode="decimal" placeholder="₹0" autocomplete="off" />
             </div>
           </div>
         </div>
@@ -1177,9 +1302,9 @@
         <div id="captionPreview" class="preview-box"><span class="preview-placeholder">Select party &amp; mode, then enter amount.</span></div>
         <div class="btn-row">
           <button id="primaryActionBtn" class="btn-primary" type="button" disabled>Copy &amp; Save</button>
-          <button id="secondaryActionBtn" class="btn-secondary" type="button" disabled>WhatsApp</button>
+          <button id="secondaryActionBtn" class="btn-secondary" type="button" disabled>Save Only</button>
         </div>
-        <div class="helper-note" id="actionHelperNote">Copy &amp; Save, then paste in WhatsApp group.</div>
+        <div class="helper-note" id="actionHelperNote">Copy &amp; Save, or Save Only to send later from Log.</div>
       </section>
     </main>
 
@@ -1187,26 +1312,37 @@
     <main id="view-log" class="view">
       <div class="summary-strip">
         <div class="stat-box">
-          <div class="stat-label">Today</div>
-          <div class="stat-val" id="statToday">0</div>
-          <div class="stat-split" id="statSplit">Cash 0 | Online 0 | Chq 0</div>
+          <div class="stat-label" id="statDateLabel">Today</div>
+          <div class="stat-val" id="statToday">₹0</div>
+          <div class="stat-split" id="statSplit">Cash ₹0 | Online ₹0 | Chq ₹0</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Pending</div>
           <div class="stat-val" id="statPending">0</div>
-          <div class="stat-split">Office update</div>
+          <div class="stat-split">To send</div>
         </div>
       </div>
 
-      <div class="pill-bar" id="logFilters">
-        <button class="pill active" data-filter="all" type="button">All</button>
-        <button class="pill" data-filter="pending" type="button">Pending</button>
-        <button class="pill" data-filter="updated" type="button">Updated</button>
+      <div class="filter-toolbar">
+        <div class="pill-bar" id="logFilters">
+          <button class="pill active" data-filter="all" type="button">All</button>
+          <button class="pill" data-filter="pending" type="button">Pending</button>
+          <button class="pill" data-filter="sent" type="button">Sent</button>
+        </div>
+
+        <div class="date-filter-group">
+          <label class="date-pill-wrap" id="datePillWrap">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="datePillText">Date</span>
+            <input id="logDateInput" class="date-native-input" type="date" aria-label="Filter by date" />
+          </label>
+          <button id="clearDateBtn" class="date-clear-btn" type="button" aria-label="Clear date filter">&times;</button>
+        </div>
       </div>
 
       <div class="search-wrap" style="margin-bottom:12px;">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="logSearch" class="input with-icon" type="text" placeholder="Search party, code, or area" autocomplete="off" />
+        <input id="logSearch" class="input with-icon" type="text" placeholder="Search party, code, area, or date" autocomplete="off" />
       </div>
 
       <div id="logList"></div>
@@ -1214,7 +1350,7 @@
 
     <!-- VIEW 3: ROUTE -->
     <main id="view-route" class="view">
-      <div class="pill-bar" id="dayPills"></div>
+      <div class="pill-bar standalone" id="dayPills"></div>
 
       <div class="search-wrap" style="margin-bottom:12px;">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1281,7 +1417,7 @@
         <div class="form-group">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <label class="field-label" for="shopMapInput" style="margin:0;">Maps Link</label>
-            <button id="gpsBtn" class="text-btn" type="button" style="padding:0;font-size:12px;color:#111827;">Use Current GPS</button>
+            <button id="gpsBtn" class="text-btn" type="button" style="padding:0;font-size:12px;color:#000000;">Use Current GPS</button>
           </div>
           <input id="shopMapInput" class="input" type="url" placeholder="https://maps.google.com/?q=..." />
         </div>
@@ -1323,10 +1459,17 @@
     </div>
   </div>
 
-  <!-- PHOTO LIGHTBOX -->
+  <!-- ZOOMABLE PHOTO LIGHTBOX -->
   <div id="lightbox" class="lightbox">
-    <img id="lightboxImg" alt="Payment Proof" />
-    <button id="closeLightboxBtn" class="lightbox-close" type="button">Close</button>
+    <div id="lightboxStage" class="lightbox-stage">
+      <img id="lightboxImg" alt="Payment Proof" />
+    </div>
+    <div class="lightbox-bar">
+      <button id="zoomOutBtn" class="lb-btn" type="button" aria-label="Zoom out">&minus;</button>
+      <button id="zoomResetBtn" class="lb-btn" type="button">100%</button>
+      <button id="zoomInBtn" class="lb-btn" type="button" aria-label="Zoom in">+</button>
+      <button id="closeLightboxBtn" class="lb-btn close" type="button">Close</button>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -1343,6 +1486,11 @@
         CLOUD_URL: "rm_pay_cloud_url_v9",
         RECENT: "rm_pay_recent_v10"
       };
+
+      const ICON_SEND = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+      const ICON_IMAGE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>';
+      const ICON_COPY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+      const ICON_CLOUD = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>';
 
       // IndexedDB helper for local photos (freed after Google Drive sync)
       const PhotoDB = {
@@ -1403,6 +1551,9 @@
         }
       };
 
+      // In-memory cache of local photo dataUrls so Log Send button stays 100% synchronous for Web Share
+      const photoMemCache = new Map();
+
       // State
       let shops = loadShops();
       let logs = loadLogs();
@@ -1412,7 +1563,8 @@
       let activeModes = new Set(); // "cash", "online", "cheque"
       let attachedPhoto = null; // { dataUrl, blob, sizeKb }
       let currentView = "pay";
-      let currentLogFilter = "all";
+      let currentLogFilter = "all"; // "all", "pending", "sent"
+      let selectedLogDate = ""; // "" = all dates, or "YYYY-MM-DD"
       let currentRouteDay = getTodayName();
       let isSyncing = false;
 
@@ -1457,10 +1609,15 @@
       const secondaryActionBtn = document.getElementById("secondaryActionBtn");
       const actionHelperNote = document.getElementById("actionHelperNote");
 
+      const statDateLabel = document.getElementById("statDateLabel");
       const statToday = document.getElementById("statToday");
       const statSplit = document.getElementById("statSplit");
       const statPending = document.getElementById("statPending");
       const logFilters = document.getElementById("logFilters");
+      const datePillWrap = document.getElementById("datePillWrap");
+      const datePillText = document.getElementById("datePillText");
+      const logDateInput = document.getElementById("logDateInput");
+      const clearDateBtn = document.getElementById("clearDateBtn");
       const logSearch = document.getElementById("logSearch");
       const logList = document.getElementById("logList");
 
@@ -1488,7 +1645,11 @@
       const pullCloudBtn = document.getElementById("pullCloudBtn");
 
       const lightbox = document.getElementById("lightbox");
+      const lightboxStage = document.getElementById("lightboxStage");
       const lightboxImg = document.getElementById("lightboxImg");
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
       const closeLightboxBtn = document.getElementById("closeLightboxBtn");
       const toastEl = document.getElementById("toast");
 
@@ -1541,10 +1702,27 @@
         renderRecentChips();
       }
 
-      // Formatting Helpers
+      // Date & Currency Formatting Helpers
       function getTodayName() {
         const idx = new Date().getDay();
         return idx === 0 ? "Sun" : DAYS[idx - 1];
+      }
+
+      function getLocalDateISO(ts) {
+        const d = ts ? new Date(ts) : new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function formatShortDateISO(iso) {
+        if (!iso || !iso.includes("-")) return "Date";
+        const parts = iso.split("-");
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const day = String(d.getDate()).padStart(2, "0");
+        const mon = d.toLocaleString("en-IN", { month: "short" });
+        return day + " " + mon;
       }
 
       function parseAmount(val) {
@@ -1555,7 +1733,63 @@
       }
 
       function formatINR(num) {
-        return Number(num).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+        return Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      }
+
+      function formatRupee(num) {
+        return "₹" + formatINR(num);
+      }
+
+      // Indian comma formatter for live text inputs (e.g. 121030 -> ₹1,21,030)
+      function formatIndianDigits(intPart) {
+        const clean = intPart.replace(/^0+(?=\d)/, "");
+        if (clean.length <= 3) return clean;
+        const last3 = clean.slice(-3);
+        const rest = clean.slice(0, -3);
+        return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + last3;
+      }
+
+      function handleAmountInput(inputEl) {
+        const raw = inputEl.value || "";
+        const selStart = inputEl.selectionStart != null ? inputEl.selectionStart : raw.length;
+        const digitsBeforeCursor = raw.slice(0, selStart).replace(/[^0-9.]/g, "").length;
+
+        let cleaned = raw.replace(/[^0-9.]/g, "");
+        const dotIdx = cleaned.indexOf(".");
+        if (dotIdx !== -1) {
+          cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, "").slice(0, 2);
+        }
+
+        if (!cleaned) {
+          inputEl.value = "";
+          updatePreview();
+          return;
+        }
+
+        const parts = cleaned.split(".");
+        const intFormatted = parts[0] ? formatIndianDigits(parts[0]) : "0";
+        const formatted = parts.length > 1 ? ("₹" + intFormatted + "." + parts[1]) : ("₹" + intFormatted);
+
+        inputEl.value = formatted;
+
+        // Restore cursor accurately after matching digit/dot count
+        let seen = 0;
+        let newPos = formatted.length;
+        for (let i = 0; i < formatted.length; i++) {
+          if (/[0-9.]/.test(formatted[i])) {
+            seen++;
+          }
+          if (seen === digitsBeforeCursor) {
+            newPos = i + 1;
+            break;
+          }
+        }
+        if (digitsBeforeCursor === 0) newPos = 1;
+        try {
+          inputEl.setSelectionRange(newPos, newPos);
+        } catch (e) {}
+
+        updatePreview();
       }
 
       function formatLogDate(ts) {
@@ -1566,18 +1800,50 @@
         return day + " " + mon + ", " + time;
       }
 
-      function buildPhotoFilename() {
+      function buildPhotoFilename(codeOverride, totalOverride) {
         const d = new Date();
         const dd = String(d.getDate()).padStart(2, "0");
         const mon = d.toLocaleString("en-IN", { month: "short" });
         const hh = String(d.getHours()).padStart(2, "0");
         const mm = String(d.getMinutes()).padStart(2, "0");
-        const code = selectedParty ? (selectedParty.code || "RM").replace(/[^a-zA-Z0-9_-]/g, "") : "RM";
-        const total = parseAmount(amtCash.value) + parseAmount(amtOnline.value) + parseAmount(amtCheque.value);
+        const rawCode = codeOverride || (selectedParty ? selectedParty.code : "RM") || "RM";
+        const code = String(rawCode).replace(/[^a-zA-Z0-9_-]/g, "");
+        const total = totalOverride != null
+          ? totalOverride
+          : (parseAmount(amtCash.value) + parseAmount(amtOnline.value) + parseAmount(amtCheque.value));
         if (total > 0) {
           return code + "_" + Math.round(total) + "_" + dd + mon + ".jpg";
         }
         return code + "_" + dd + mon + "_" + hh + mm + ".jpg";
+      }
+
+      function buildCleanCaptionFromEntry(entry) {
+        const areaText = (entry.area || "").trim();
+        const partyLine = areaText
+          ? "Party: " + entry.partyName + " | " + areaText
+          : "Party: " + entry.partyName;
+        const lines = [
+          partyLine,
+          "Code: " + (entry.code || "NEW")
+        ];
+        if (entry.cash > 0) lines.push("Cash: " + formatRupee(entry.cash));
+        if (entry.online > 0) lines.push("Online: " + formatRupee(entry.online));
+        if (entry.cheque > 0) lines.push("Cheque: " + formatRupee(entry.cheque));
+        return lines.length > 2 ? lines.join("\n") : (entry.caption || "");
+      }
+
+      function dataUrlToBlobSync(dataUrl) {
+        try {
+          const parts = dataUrl.split(",");
+          const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+          const bstr = atob(parts[1]);
+          let n = bstr.length;
+          const u8 = new Uint8Array(n);
+          while (n--) u8[n] = bstr.charCodeAt(n);
+          return new Blob([u8], { type: mime });
+        } catch (e) {
+          return null;
+        }
       }
 
       function escapeHtml(str) {
@@ -1596,7 +1862,7 @@
         toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
 
-      // Synchronous clipboard copy (keeps user gesture alive for Web Share)
+      // Synchronous clipboard copy (preserves Android Web Share user gesture)
       function copyTextSync(text) {
         let ok = false;
         try {
@@ -1634,14 +1900,14 @@
         }
       }
 
-      // Clean image compression (original natural look, ~120-200KB JPEG, zero popups)
+      // Clean image compression (~120-200KB JPEG, zero popups)
       function compressImageFile(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-              const maxSide = 1280;
+              const maxSide = 1400;
               let w = img.width;
               let h = img.height;
               if (w > maxSide || h > maxSide) {
@@ -1660,14 +1926,14 @@
               ctx.fillStyle = "#FFFFFF";
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
               canvas.toBlob(
                 (blob) => {
                   const sizeKb = Math.max(1, Math.round((blob ? blob.size : dataUrl.length * 0.75) / 1024));
                   resolve({ dataUrl, blob, sizeKb });
                 },
                 "image/jpeg",
-                0.78
+                0.8
               );
             };
             img.onerror = reject;
@@ -1684,7 +1950,7 @@
           const compressed = await compressImageFile(file);
           attachedPhoto = compressed;
           photoThumb.src = compressed.dataUrl;
-          photoSizeLabel.textContent = compressed.sizeKb + " KB  |  Ready to share";
+          photoSizeLabel.textContent = compressed.sizeKb + " KB  |  Tap photo to zoom";
           photoBar.style.display = "none";
           photoPreview.classList.add("visible");
           updatePreview();
@@ -1717,24 +1983,126 @@
         if (attachedPhoto && attachedPhoto.dataUrl) openLightbox(attachedPhoto.dataUrl);
       });
 
+      // ==================== PINCH-TO-ZOOM LIGHTBOX ====================
+      const zoomState = {
+        scale: 1,
+        x: 0,
+        y: 0,
+        pinching: false,
+        dragging: false,
+        startDist: 0,
+        startScale: 1,
+        startX: 0,
+        startY: 0,
+        lastTap: 0
+      };
+
+      function applyZoomTransform() {
+        if (zoomState.scale <= 1) {
+          zoomState.scale = 1;
+          zoomState.x = 0;
+          zoomState.y = 0;
+        } else {
+          const maxShift = (zoomState.scale - 1) * 240;
+          zoomState.x = Math.max(-maxShift, Math.min(maxShift, zoomState.x));
+          zoomState.y = Math.max(-maxShift * 1.4, Math.min(maxShift * 1.4, zoomState.y));
+        }
+        lightboxImg.style.transform =
+          "translate3d(" + zoomState.x + "px, " + zoomState.y + "px, 0) scale(" + zoomState.scale + ")";
+        zoomResetBtn.textContent = Math.round(zoomState.scale * 100) + "%";
+      }
+
+      function resetZoom() {
+        zoomState.scale = 1;
+        zoomState.x = 0;
+        zoomState.y = 0;
+        applyZoomTransform();
+      }
+
       function openLightbox(src) {
         lightboxImg.src = src;
+        resetZoom();
         lightbox.classList.add("open");
       }
 
-      closeLightboxBtn.addEventListener("click", () => {
+      function closeLightbox() {
         lightbox.classList.remove("open");
         lightboxImg.src = "";
+        resetZoom();
+      }
+
+      zoomInBtn.addEventListener("click", () => {
+        zoomState.scale = Math.min(5, Math.round((zoomState.scale + 0.5) * 10) / 10);
+        applyZoomTransform();
       });
 
-      lightbox.addEventListener("click", (e) => {
-        if (e.target === lightbox) {
-          lightbox.classList.remove("open");
-          lightboxImg.src = "";
+      zoomOutBtn.addEventListener("click", () => {
+        zoomState.scale = Math.max(1, Math.round((zoomState.scale - 0.5) * 10) / 10);
+        applyZoomTransform();
+      });
+
+      zoomResetBtn.addEventListener("click", resetZoom);
+      closeLightboxBtn.addEventListener("click", closeLightbox);
+
+      function getTouchDist(t1, t2) {
+        const dx = t1.clientX - t2.clientX;
+        const dy = t1.clientY - t2.clientY;
+        return Math.hypot(dx, dy);
+      }
+
+      lightboxStage.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          zoomState.pinching = true;
+          zoomState.dragging = false;
+          zoomState.startDist = getTouchDist(e.touches[0], e.touches[1]);
+          zoomState.startScale = zoomState.scale;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - zoomState.lastTap < 280) {
+            e.preventDefault();
+            zoomState.lastTap = 0;
+            if (zoomState.scale > 1.2) {
+              resetZoom();
+            } else {
+              zoomState.scale = 2.5;
+              zoomState.x = 0;
+              zoomState.y = 0;
+              applyZoomTransform();
+            }
+            return;
+          }
+          zoomState.lastTap = now;
+          if (zoomState.scale > 1) {
+            zoomState.dragging = true;
+            zoomState.startX = e.touches[0].clientX - zoomState.x;
+            zoomState.startY = e.touches[0].clientY - zoomState.y;
+          }
         }
+      }, { passive: false });
+
+      lightboxStage.addEventListener("touchmove", (e) => {
+        if (zoomState.pinching && e.touches.length === 2) {
+          e.preventDefault();
+          const dist = getTouchDist(e.touches[0], e.touches[1]);
+          if (zoomState.startDist > 0) {
+            zoomState.scale = Math.max(1, Math.min(5, zoomState.startScale * (dist / zoomState.startDist)));
+            applyZoomTransform();
+          }
+        } else if (zoomState.dragging && e.touches.length === 1 && zoomState.scale > 1) {
+          e.preventDefault();
+          zoomState.x = e.touches[0].clientX - zoomState.startX;
+          zoomState.y = e.touches[0].clientY - zoomState.startY;
+          applyZoomTransform();
+        }
+      }, { passive: false });
+
+      lightboxStage.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) zoomState.pinching = false;
+        if (e.touches.length === 0) zoomState.dragging = false;
       });
 
-      // Mode Pills Toggle Logic
+      // ==================== MODE PILLS & CAPTION ====================
       function renderModes() {
         modeGrid.querySelectorAll(".mode-pill").forEach((btn) => {
           btn.classList.toggle("active", activeModes.has(btn.dataset.mode));
@@ -1765,7 +2133,6 @@
         }
       });
 
-      // Clean WhatsApp Caption Builder
       function buildPaymentData() {
         if (!selectedParty) return null;
         const cash = activeModes.has("cash") ? parseAmount(amtCash.value) : 0;
@@ -1775,20 +2142,7 @@
         if (total <= 0) return null;
 
         const areaText = (selectedParty.area || "").trim();
-        const partyLine = areaText
-          ? "Party: " + selectedParty.name + " | " + areaText
-          : "Party: " + selectedParty.name;
-
-        const lines = [
-          partyLine,
-          "Code: " + (selectedParty.code || "NEW")
-        ];
-
-        if (cash > 0) lines.push("Cash: " + formatINR(cash));
-        if (online > 0) lines.push("Online: " + formatINR(online));
-        if (cheque > 0) lines.push("Cheque: " + formatINR(cheque));
-
-        return {
+        const base = {
           partyId: selectedParty.id,
           partyName: selectedParty.name,
           code: selectedParty.code || "NEW",
@@ -1796,8 +2150,12 @@
           cash,
           online,
           cheque,
-          total,
-          caption: lines.join("\n")
+          total
+        };
+
+        return {
+          ...base,
+          caption: buildCleanCaptionFromEntry(base)
         };
       }
 
@@ -1807,12 +2165,12 @@
 
         if (hasPhoto) {
           primaryActionBtn.textContent = "Share Photo & Save";
-          secondaryActionBtn.textContent = "Copy Only";
-          actionHelperNote.textContent = "Attaches photo in WhatsApp & copies caption (paste if needed).";
+          secondaryActionBtn.textContent = "Save Only";
+          actionHelperNote.textContent = "Share now, or Save Only to send later from Log.";
         } else {
           primaryActionBtn.textContent = "Copy & Save";
-          secondaryActionBtn.textContent = "WhatsApp";
-          actionHelperNote.textContent = "Copy & Save, then paste in WhatsApp group.";
+          secondaryActionBtn.textContent = "Save Only";
+          actionHelperNote.textContent = "Copy & Save, or Save Only to send later from Log.";
         }
 
         if (!data) {
@@ -1947,17 +2305,16 @@
       changePartyBtn.addEventListener("click", clearSelectedParty);
 
       [amtCash, amtOnline, amtCheque].forEach((el) => {
-        el.addEventListener("input", updatePreview);
-        el.addEventListener("change", updatePreview);
+        el.addEventListener("input", () => handleAmountInput(el));
       });
 
-      // Save entry synchronously to localStorage, persist photo to IndexedDB in background
-      function commitEntryAndReset(data, photoObj) {
+      // Save entry synchronously to localStorage, persist photo to IndexedDB + memory cache
+      function commitEntryAndReset(data, photoObj, markSent) {
         const entry = {
           id: "L" + Date.now(),
           ts: Date.now(),
           ...data,
-          updated: false,
+          updated: Boolean(markSent),
           hasLocalPhoto: Boolean(photoObj),
           photoUrl: "",
           synced: false
@@ -1968,6 +2325,7 @@
         pushRecent(data.partyId);
 
         if (photoObj && photoObj.dataUrl) {
+          photoMemCache.set(entry.id, photoObj.dataUrl);
           PhotoDB.put(entry.id, photoObj.dataUrl).then(() => {
             if (cloudUrl && navigator.onLine) syncSingleEntry(entry);
           });
@@ -1998,47 +2356,46 @@
           const file = new File([photoCopy.blob], safeCode + "_" + Math.round(data.total) + ".jpg", { type: "image/jpeg" });
           const canShareFiles = navigator.canShare ? navigator.canShare({ files: [file] }) : true;
 
-          commitEntryAndReset(data, photoCopy);
+          const savedEntry = commitEntryAndReset(data, photoCopy, false);
 
           if (canShareFiles) {
             navigator.share({
               files: [file],
               text: data.caption
             }).then(() => {
-              showToast("Shared & saved");
+              const idx = logs.findIndex((l) => l.id === savedEntry.id);
+              if (idx !== -1) {
+                logs[idx].updated = true;
+                saveLogs();
+                cloudPostSimple({ action: "toggle", id: savedEntry.id, updated: true });
+                if (currentView === "log") renderLog();
+              }
+              showToast("Sent & saved");
             }).catch((err) => {
               if (err && err.name === "AbortError") {
-                showToast("Saved & caption copied");
+                showToast("Saved as Pending");
               } else {
-                showToast("Saved & caption copied — paste in WhatsApp");
+                showToast("Saved & copied — paste in WhatsApp");
               }
             });
             return;
           }
-          showToast("Saved & caption copied — paste in WhatsApp");
+          showToast("Saved & copied — paste in WhatsApp");
           return;
         }
 
-        commitEntryAndReset(data, photoCopy);
+        commitEntryAndReset(data, photoCopy, false);
         showToast("Copied & saved — paste in WhatsApp");
       });
 
-      // Secondary Action: Copy Only (when photo attached) OR Direct WhatsApp text
+      // Secondary Action: Save Only (saves silently as Pending in Log for evening send)
       secondaryActionBtn.addEventListener("click", () => {
         const data = buildPaymentData();
         if (!data) return;
         const photoCopy = attachedPhoto ? { ...attachedPhoto } : null;
 
-        if (photoCopy) {
-          copyTextSync(data.caption);
-          commitEntryAndReset(data, photoCopy);
-          showToast("Copied & saved");
-          return;
-        }
-
-        commitEntryAndReset(data, null);
-        const url = "https://wa.me/?text=" + encodeURIComponent(data.caption);
-        window.open(url, "_blank");
+        commitEntryAndReset(data, photoCopy, false);
+        showToast("Saved to Log (Pending)");
       });
 
       // GOOGLE DRIVE / SHEET CLOUD SYNC
@@ -2047,7 +2404,7 @@
         try {
           let photoBase64 = "";
           if (entry.hasLocalPhoto && !entry.photoUrl) {
-            photoBase64 = (await PhotoDB.get(entry.id)) || "";
+            photoBase64 = photoMemCache.get(entry.id) || (await PhotoDB.get(entry.id)) || "";
           }
           const res = await fetch(cloudUrl, {
             method: "POST",
@@ -2067,6 +2424,7 @@
               if (json.photoUrl) {
                 logs[idx].photoUrl = json.photoUrl;
                 logs[idx].hasLocalPhoto = false;
+                photoMemCache.delete(entry.id);
                 await PhotoDB.del(entry.id);
               }
               saveLogs();
@@ -2157,44 +2515,77 @@
         if (cloudUrl) syncAllPending(true);
       });
 
+      // Preload visible local photos into memory cache so Log Send stays instant/synchronous
+      function warmPhotoCache(list) {
+        list.slice(0, 25).forEach((l) => {
+          if (l.hasLocalPhoto && !photoMemCache.has(l.id)) {
+            PhotoDB.get(l.id).then((d) => {
+              if (d) photoMemCache.set(l.id, d);
+            });
+          }
+        });
+      }
+
       // VIEW 2: LOG
       function renderLog() {
-        const now = new Date();
-        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        let todayTotal = 0;
-        let todayCash = 0;
-        let todayOnline = 0;
-        let todayCheque = 0;
+        const todayIso = getLocalDateISO();
+        const targetIso = selectedLogDate || todayIso;
+
+        // Date pill UI
+        if (selectedLogDate) {
+          datePillWrap.classList.add("active");
+          datePillText.textContent = formatShortDateISO(selectedLogDate);
+          clearDateBtn.classList.add("visible");
+          statDateLabel.textContent = selectedLogDate === todayIso ? "Today" : formatShortDateISO(selectedLogDate);
+        } else {
+          datePillWrap.classList.remove("active");
+          datePillText.textContent = "Date";
+          clearDateBtn.classList.remove("visible");
+          statDateLabel.textContent = "Today";
+        }
+
+        let boxTotal = 0;
+        let boxCash = 0;
+        let boxOnline = 0;
+        let boxCheque = 0;
 
         logs.forEach((l) => {
-          if (l.ts >= startOfToday) {
-            todayTotal += Number(l.total) || 0;
-            todayCash += Number(l.cash) || 0;
-            todayOnline += Number(l.online) || 0;
-            todayCheque += Number(l.cheque) || 0;
+          if (getLocalDateISO(l.ts) === targetIso) {
+            boxTotal += Number(l.total) || 0;
+            boxCash += Number(l.cash) || 0;
+            boxOnline += Number(l.online) || 0;
+            boxCheque += Number(l.cheque) || 0;
           }
         });
 
-        const pendingCount = logs.filter((l) => !l.updated).length;
+        const pendingCount = logs.filter((l) => {
+          if (selectedLogDate && getLocalDateISO(l.ts) !== selectedLogDate) return false;
+          return !l.updated;
+        }).length;
 
-        statToday.textContent = formatINR(todayTotal);
+        statToday.textContent = formatRupee(boxTotal);
         statSplit.textContent =
-          "Cash " + formatINR(todayCash) +
-          "  |  Online " + formatINR(todayOnline) +
-          "  |  Chq " + formatINR(todayCheque);
+          "Cash " + formatRupee(boxCash) +
+          " | Online " + formatRupee(boxOnline) +
+          " | Chq " + formatRupee(boxCheque);
         statPending.textContent = String(pendingCount);
 
         const q = (logSearch.value || "").trim().toLowerCase();
         const filtered = logs.filter((l) => {
+          if (selectedLogDate && getLocalDateISO(l.ts) !== selectedLogDate) return false;
           if (currentLogFilter === "pending" && l.updated) return false;
-          if (currentLogFilter === "updated" && !l.updated) return false;
+          if (currentLogFilter === "sent" && !l.updated) return false;
           if (q) {
+            const dateStr = formatLogDate(l.ts).toLowerCase();
             return (l.partyName || "").toLowerCase().includes(q) ||
                    (l.code || "").toLowerCase().includes(q) ||
-                   (l.area || "").toLowerCase().includes(q);
+                   (l.area || "").toLowerCase().includes(q) ||
+                   dateStr.includes(q);
           }
           return true;
         });
+
+        warmPhotoCache(filtered);
 
         if (!filtered.length) {
           logList.innerHTML = '<div class="empty-state">No payment records found.</div>';
@@ -2206,9 +2597,9 @@
 
         logList.innerHTML = filtered.map((l) => {
           const parts = [];
-          if (l.cash > 0) parts.push("Cash " + formatINR(l.cash));
-          if (l.online > 0) parts.push("Online " + formatINR(l.online));
-          if (l.cheque > 0) parts.push("Cheque " + formatINR(l.cheque));
+          if (l.cash > 0) parts.push("Cash " + formatRupee(l.cash));
+          if (l.online > 0) parts.push("Online " + formatRupee(l.online));
+          if (l.cheque > 0) parts.push("Cheque " + formatRupee(l.cheque));
 
           const isLagging = !l.updated && (nowMs - l.ts >= THREE_DAYS_MS);
           const daysOld = Math.floor((nowMs - l.ts) / (24 * 60 * 60 * 1000));
@@ -2219,9 +2610,9 @@
 
           let photoBtn = '';
           if (l.photoUrl) {
-            photoBtn = '<a class="chip-btn" href="' + escapeHtml(l.photoUrl) + '" target="_blank" rel="noopener">Photo</a>';
+            photoBtn = '<a class="chip-btn icon-sq" href="' + escapeHtml(l.photoUrl) + '" target="_blank" rel="noopener" aria-label="View photo">' + ICON_IMAGE + '</a>';
           } else if (l.hasLocalPhoto) {
-            photoBtn = '<button class="chip-btn" data-action="photo" type="button">Photo</button>';
+            photoBtn = '<button class="chip-btn icon-sq" data-action="photo" type="button" aria-label="View photo">' + ICON_IMAGE + '</button>';
           }
 
           const titleText = l.area ? (l.partyName + " | " + l.area) : l.partyName;
@@ -2233,16 +2624,17 @@
                   '<div class="item-title">' + escapeHtml(titleText) + lagBadge + syncBadge + '</div>' +
                   '<div class="item-sub">' + escapeHtml(l.code) + ' &middot; ' + escapeHtml(formatLogDate(l.ts)) + '</div>' +
                 '</div>' +
-                '<div class="item-amount">' + formatINR(l.total) + '</div>' +
+                '<div class="item-amount">' + formatRupee(l.total) + '</div>' +
               '</div>' +
               '<div class="item-breakdown">' + escapeHtml(parts.join("  +  ")) + '</div>' +
               '<div class="item-actions">' +
                 '<button class="chip-btn ' + (l.updated ? 'status-done' : 'status-pending') + '" data-action="toggle" type="button">' +
-                  (l.updated ? 'Office Updated' : 'Mark Updated') +
+                  (l.updated ? 'Sent' : 'Pending') +
                 '</button>' +
                 '<div class="action-group">' +
+                  '<button class="chip-btn icon-sq dark" data-action="send" type="button" aria-label="Send to WhatsApp">' + ICON_SEND + '</button>' +
                   photoBtn +
-                  '<button class="chip-btn" data-action="copy" type="button">Copy</button>' +
+                  '<button class="chip-btn icon-sq" data-action="copy" type="button" aria-label="Copy caption">' + ICON_COPY + '</button>' +
                   '<button class="chip-btn" data-action="delete" type="button">Delete</button>' +
                 '</div>' +
               '</div>' +
@@ -2259,7 +2651,28 @@
         renderLog();
       });
 
+      logDateInput.addEventListener("change", () => {
+        selectedLogDate = logDateInput.value || "";
+        renderLog();
+      });
+
+      clearDateBtn.addEventListener("click", () => {
+        selectedLogDate = "";
+        logDateInput.value = "";
+        renderLog();
+      });
+
       logSearch.addEventListener("input", renderLog);
+
+      function markLogSent(id) {
+        const idx = logs.findIndex((l) => l.id === id);
+        if (idx !== -1 && !logs[idx].updated) {
+          logs[idx].updated = true;
+          saveLogs();
+          renderLog();
+          cloudPostSimple({ action: "toggle", id, updated: true });
+        }
+      }
 
       logList.addEventListener("click", async (e) => {
         const btn = e.target.closest("[data-action]");
@@ -2269,23 +2682,87 @@
         const idx = logs.findIndex((l) => l.id === id);
         if (idx === -1) return;
 
+        const entry = logs[idx];
+        const caption = buildCleanCaptionFromEntry(entry);
         const action = btn.dataset.action;
+
         if (action === "toggle") {
-          logs[idx].updated = !logs[idx].updated;
+          entry.updated = !entry.updated;
           saveLogs();
           renderLog();
-          cloudPostSimple({ action: "toggle", id, updated: logs[idx].updated });
+          cloudPostSimple({ action: "toggle", id, updated: entry.updated });
+        } else if (action === "send") {
+          copyTextSync(caption);
+
+          // Fast synchronous path if local photo is in memory cache
+          const cachedDataUrl = photoMemCache.get(id);
+          if (cachedDataUrl && navigator.share) {
+            const blob = dataUrlToBlobSync(cachedDataUrl);
+            if (blob) {
+              const file = new File([blob], buildPhotoFilename(entry.code, entry.total), { type: "image/jpeg" });
+              const canShareFiles = navigator.canShare ? navigator.canShare({ files: [file] }) : true;
+              if (canShareFiles) {
+                navigator.share({
+                  files: [file],
+                  text: caption
+                }).then(() => {
+                  markLogSent(id);
+                  showToast("Marked Sent");
+                }).catch((err) => {
+                  if (err && err.name === "AbortError") {
+                    showToast("Caption copied");
+                  } else {
+                    showToast("Caption copied — paste in WhatsApp");
+                  }
+                });
+                return;
+              }
+            }
+          }
+
+          // Fallback: check IndexedDB if local photo wasn't preloaded yet
+          if (entry.hasLocalPhoto && navigator.share) {
+            const localData = await PhotoDB.get(id);
+            if (localData) {
+              photoMemCache.set(id, localData);
+              const blob = dataUrlToBlobSync(localData);
+              if (blob) {
+                const file = new File([blob], buildPhotoFilename(entry.code, entry.total), { type: "image/jpeg" });
+                try {
+                  await navigator.share({ files: [file], text: caption });
+                  markLogSent(id);
+                  showToast("Marked Sent");
+                  return;
+                } catch (err) {
+                  if (err && err.name === "AbortError") {
+                    showToast("Caption copied");
+                    return;
+                  }
+                }
+              }
+            }
+          }
+
+          // No local photo (or synced to Drive): open WhatsApp with caption & mark Sent
+          markLogSent(id);
+          const url = "https://wa.me/?text=" + encodeURIComponent(caption);
+          window.open(url, "_blank");
         } else if (action === "copy") {
-          copyTextSync(logs[idx].caption);
+          copyTextSync(caption);
           showToast("Caption copied");
         } else if (action === "photo") {
-          const localData = await PhotoDB.get(id);
-          if (localData) openLightbox(localData);
-          else showToast("Photo not found locally");
+          const localData = photoMemCache.get(id) || (await PhotoDB.get(id));
+          if (localData) {
+            photoMemCache.set(id, localData);
+            openLightbox(localData);
+          } else {
+            showToast("Photo not found locally");
+          }
         } else if (action === "delete") {
           if (confirm("Delete this payment log?")) {
             logs.splice(idx, 1);
             saveLogs();
+            photoMemCache.delete(id);
             await PhotoDB.del(id);
             renderLog();
             updateHeader();
@@ -2354,7 +2831,7 @@
           logs
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        downloadBlobManual(blob, "rm_pay_backup_" + new Date().toISOString().slice(0, 10) + ".json");
+        downloadBlobManual(blob, "rm_pay_backup_" + getLocalDateISO() + ".json");
         showToast("Backup downloaded");
       });
 
@@ -2575,8 +3052,8 @@
           headerTitle.textContent = "Payment Log";
           headerSub.textContent = logs.length + " entries";
           headerRight.innerHTML =
-            '<button class="header-action" id="cloudTopBtn" type="button">' +
-              '<span class="status-dot ' + dotClass + '"></span>Cloud' +
+            '<button class="header-action icon-only" id="cloudTopBtn" type="button" aria-label="Google Drive Cloud">' +
+              '<span class="status-dot ' + dotClass + '"></span>' + ICON_CLOUD +
             '</button>';
           document.getElementById("cloudTopBtn").addEventListener("click", openCloudModal);
         } else {
