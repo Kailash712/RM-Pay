@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rm-pay-v10-cache-1';
+const CACHE_NAME = 'rm-pay-v11-cache-1';
 const ASSETS = [
   './',
   './index.html',

@@ -376,145 +376,12 @@
       color: var(--ink);
     }
 
-    /* Mode Selector Pills (Cash / Online / Cheque) */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .mode-pill {
-      background: var(--surface-subtle);
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.14s ease;
-    }
-
-    .mode-pill.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
-
-    .mode-pill:active {
-      transform: scale(0.97);
-    }
-
-    /* Dynamic Mode Input Stack */
-    .amt-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .amt-stack:empty {
-      display: none;
-    }
-
-    .mode-block {
-      display: none;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .mode-block.visible {
-      display: flex;
-    }
-
-    .amt-row {
-      display: flex;
-      align-items: center;
-      background: var(--surface-subtle);
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 4px 12px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .amt-row:focus-within {
-      background: var(--surface);
-      border-color: var(--ink);
-    }
-
-    .amt-label {
-      width: 72px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .amt-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      padding: 10px 4px;
-      font-size: 18px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      text-align: right;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .amt-input::placeholder {
-      color: var(--text-light);
-      font-weight: 400;
-    }
-
-    .private-field {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 5px 12px;
-      background: var(--bg);
-      border: 1px dashed var(--border-strong);
-      border-radius: 9px;
-    }
-
-    .private-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .private-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text);
-      text-align: right;
-      font-family: inherit;
-      outline: none;
-      padding: 5px 2px;
-    }
-
-    .private-input::placeholder {
-      color: var(--text-light);
-    }
-
-    /* Minimalist FamPay-Inspired Snap & Pay Strip */
+    /* Minimalist Snap & Pay Card (Above Modes) */
     .scan-row {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
       align-items: stretch;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
     }
 
     .snap-tile {
@@ -538,9 +405,9 @@
     }
 
     .snap-icon-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
@@ -615,7 +482,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
       padding: 9px 11px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -660,6 +526,99 @@
       align-items: center;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    /* Mode Selector Pills (Cash / Online / Cheque) */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-pill {
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .mode-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .mode-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Dynamic Mode Input Stack */
+    .amt-stack {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .amt-stack.has-items {
+      display: flex;
+    }
+
+    .mode-block {
+      display: none;
+    }
+
+    .mode-block.visible {
+      display: block;
+    }
+
+    .amt-row {
+      display: flex;
+      align-items: center;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 4px 12px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .amt-row:focus-within {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .amt-label {
+      width: 72px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .amt-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 10px 4px;
+      font-size: 18px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      text-align: right;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .amt-input::placeholder {
+      color: var(--text-light);
+      font-weight: 400;
     }
 
     /* Caption Preview */
@@ -867,13 +826,6 @@
       color: var(--text-muted);
       margin-top: 6px;
       font-variant-numeric: tabular-nums;
-    }
-
-    .item-private {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .item-actions {
@@ -1149,6 +1101,7 @@
 
     <!-- VIEW 1: PAY -->
     <main id="view-pay" class="view active">
+      <!-- 1. PARTY -->
       <section class="card">
         <label class="field-label" for="partySearch">Party</label>
         <div id="partySearchBox">
@@ -1174,46 +1127,8 @@
         </div>
       </section>
 
+      <!-- 2. SNAP & PAY (ABOVE MODES) -->
       <section class="card">
-        <span class="field-label">Select Mode</span>
-        <div class="mode-grid" id="modeGrid">
-          <button class="mode-pill" data-mode="cash" type="button">Cash</button>
-          <button class="mode-pill" data-mode="online" type="button">Online</button>
-          <button class="mode-pill" data-mode="cheque" type="button">Cheque</button>
-        </div>
-
-        <div class="amt-stack" id="amtStack">
-          <div id="block-cash" class="mode-block">
-            <div class="amt-row">
-              <label class="amt-label" for="amtCash">Cash</label>
-              <input id="amtCash" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
-            </div>
-          </div>
-
-          <div id="block-online" class="mode-block">
-            <div class="amt-row">
-              <label class="amt-label" for="amtOnline">Online</label>
-              <input id="amtOnline" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
-            </div>
-            <div class="private-field">
-              <label class="private-label" for="utrInput">UTR (Private log)</label>
-              <input id="utrInput" class="private-input" type="text" placeholder="Optional" autocomplete="off" />
-            </div>
-          </div>
-
-          <div id="block-cheque" class="mode-block">
-            <div class="amt-row">
-              <label class="amt-label" for="amtCheque">Cheque</label>
-              <input id="amtCheque" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
-            </div>
-            <div class="private-field">
-              <label class="private-label" for="chequeDate">Cheque Date (Private)</label>
-              <input id="chequeDate" class="private-input" type="date" style="width:auto;" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Minimalist Scan Tile + Gallery + Clear Scan Toggle -->
         <div class="scan-row" id="photoBar">
           <button id="cameraBtn" class="snap-tile" type="button">
             <span class="snap-icon-box" aria-hidden="true">
@@ -1253,6 +1168,40 @@
         </div>
       </section>
 
+      <!-- 3. SELECT MODE (CASH / ONLINE / CHEQUE) -->
+      <section class="card">
+        <span class="field-label">Select Mode</span>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-pill" data-mode="cash" type="button">Cash</button>
+          <button class="mode-pill" data-mode="online" type="button">Online</button>
+          <button class="mode-pill" data-mode="cheque" type="button">Cheque</button>
+        </div>
+
+        <div class="amt-stack" id="amtStack">
+          <div id="block-cash" class="mode-block">
+            <div class="amt-row">
+              <label class="amt-label" for="amtCash">Cash</label>
+              <input id="amtCash" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </div>
+          </div>
+
+          <div id="block-online" class="mode-block">
+            <div class="amt-row">
+              <label class="amt-label" for="amtOnline">Online</label>
+              <input id="amtOnline" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </div>
+          </div>
+
+          <div id="block-cheque" class="mode-block">
+            <div class="amt-row">
+              <label class="amt-label" for="amtCheque">Cheque</label>
+              <input id="amtCheque" class="amt-input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. WHATSAPP CAPTION -->
       <section class="card">
         <span class="field-label">WhatsApp Caption</span>
         <div id="captionPreview" class="preview-box"><span class="preview-placeholder">Select party &amp; mode, then enter amount.</span></div>
@@ -1287,7 +1236,7 @@
 
       <div class="search-wrap" style="margin-bottom:12px;">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="logSearch" class="input with-icon" type="text" placeholder="Search party, code, or UTR" autocomplete="off" />
+        <input id="logSearch" class="input with-icon" type="text" placeholder="Search party, code, or area" autocomplete="off" />
       </div>
 
       <div id="logList"></div>
@@ -1516,14 +1465,13 @@
       const changePartyBtn = document.getElementById("changePartyBtn");
 
       const modeGrid = document.getElementById("modeGrid");
+      const amtStack = document.getElementById("amtStack");
       const blockCash = document.getElementById("block-cash");
       const blockOnline = document.getElementById("block-online");
       const blockCheque = document.getElementById("block-cheque");
       const amtCash = document.getElementById("amtCash");
       const amtOnline = document.getElementById("amtOnline");
-      const utrInput = document.getElementById("utrInput");
       const amtCheque = document.getElementById("amtCheque");
-      const chequeDate = document.getElementById("chequeDate");
 
       const photoBar = document.getElementById("photoBar");
       const cameraBtn = document.getElementById("cameraBtn");
@@ -1643,12 +1591,6 @@
         return Number(num).toLocaleString("en-IN", { maximumFractionDigits: 2 });
       }
 
-      function formatChequeDate(iso) {
-        if (!iso || !iso.includes("-")) return "";
-        const [y, m, d] = iso.split("-");
-        return d + "/" + m + "/" + y.slice(-2);
-      }
-
       function formatLogDate(ts) {
         const d = new Date(ts);
         const day = String(d.getDate()).padStart(2, "0");
@@ -1738,14 +1680,14 @@
         showToast(clearScanEnabled ? "Clear Scan filter ON" : "Original photo mode");
       });
 
-      // Image compression + optional subtle Clear Scan enhancement (crisp ~110-150KB JPEG)
+      // Image compression + optional subtle Clear Scan enhancement (crisp ~150-260KB JPEG)
       function compressImageFile(file, applyClearScan) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-              const maxSide = 1400;
+              const maxSide = 1280;
               let w = img.width;
               let h = img.height;
               if (w > maxSide || h > maxSide) {
@@ -1768,14 +1710,14 @@
               }
               ctx.drawImage(img, 0, 0, w, h);
               ctx.filter = "none";
-              const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
               canvas.toBlob(
                 (blob) => {
                   const sizeKb = Math.max(1, Math.round((blob ? blob.size : dataUrl.length * 0.75) / 1024));
                   resolve({ dataUrl, blob, sizeKb });
                 },
                 "image/jpeg",
-                0.78
+                0.75
               );
             };
             img.onerror = reject;
@@ -1794,7 +1736,6 @@
           attachedPhoto = { ...compressed, fromCamera };
           photoThumb.src = compressed.dataUrl;
 
-          // Auto-save snapped camera photo to phone Downloads (visible in Gallery)
           let savedMsg = compressed.sizeKb + " KB  |  Ready to share";
           if (fromCamera && compressed.blob) {
             const fname = buildPhotoFilename();
@@ -1861,6 +1802,7 @@
         modeGrid.querySelectorAll(".mode-pill").forEach((btn) => {
           btn.classList.toggle("active", activeModes.has(btn.dataset.mode));
         });
+        amtStack.classList.toggle("has-items", activeModes.size > 0);
         blockCash.classList.toggle("visible", activeModes.has("cash"));
         blockOnline.classList.toggle("visible", activeModes.has("online"));
         blockCheque.classList.toggle("visible", activeModes.has("cheque"));
@@ -1874,8 +1816,8 @@
         if (activeModes.has(mode)) {
           activeModes.delete(mode);
           if (mode === "cash") amtCash.value = "";
-          if (mode === "online") { amtOnline.value = ""; utrInput.value = ""; }
-          if (mode === "cheque") { amtCheque.value = ""; chequeDate.value = ""; }
+          if (mode === "online") amtOnline.value = "";
+          if (mode === "cheque") amtCheque.value = "";
           renderModes();
         } else {
           activeModes.add(mode);
@@ -1890,7 +1832,7 @@
       // Format:
       // Party: Store Name | Area
       // Code: 001265
-      // Cash: 2,595   (only filled modes; NO "Amount:", NO "Area:", NO UTR, NO Cheque Date)
+      // Cash: 2,595   (only filled modes)
       function buildPaymentData() {
         if (!selectedParty) return null;
         const cash = activeModes.has("cash") ? parseAmount(amtCash.value) : 0;
@@ -1898,9 +1840,6 @@
         const cheque = activeModes.has("cheque") ? parseAmount(amtCheque.value) : 0;
         const total = Math.round((cash + online + cheque) * 100) / 100;
         if (total <= 0) return null;
-
-        const utr = online > 0 ? utrInput.value.trim() : "";
-        const cDate = cheque > 0 ? formatChequeDate(chequeDate.value) : "";
 
         const areaText = (selectedParty.area || "").trim();
         const partyLine = areaText
@@ -1924,8 +1863,8 @@
           cash,
           online,
           cheque,
-          utr,
-          chequeDate: cDate,
+          utr: "",
+          chequeDate: "",
           total,
           caption: lines.join("\n")
         };
@@ -2076,7 +2015,7 @@
 
       changePartyBtn.addEventListener("click", clearSelectedParty);
 
-      [amtCash, amtOnline, utrInput, amtCheque, chequeDate].forEach((el) => {
+      [amtCash, amtOnline, amtCheque].forEach((el) => {
         el.addEventListener("input", updatePreview);
         el.addEventListener("change", updatePreview);
       });
@@ -2108,9 +2047,7 @@
         // Reset Pay inputs cleanly
         amtCash.value = "";
         amtOnline.value = "";
-        utrInput.value = "";
         amtCheque.value = "";
-        chequeDate.value = "";
         activeModes.clear();
         renderModes();
         clearAttachedPhoto();
@@ -2124,7 +2061,6 @@
         if (!data) return;
         const photoCopy = attachedPhoto ? { ...attachedPhoto } : null;
 
-        // Copy caption synchronously BEFORE share so user activation stays 100% intact
         copyTextSync(data.caption);
 
         if (photoCopy && photoCopy.blob && navigator.share) {
@@ -2132,7 +2068,6 @@
           const file = new File([photoCopy.blob], safeCode + "_" + Math.round(data.total) + ".jpg", { type: "image/jpeg" });
           const canShareFiles = navigator.canShare ? navigator.canShare({ files: [file] }) : true;
 
-          // Save synchronously before share sheet opens
           commitEntryAndReset(data, photoCopy);
 
           if (canShareFiles) {
@@ -2326,8 +2261,7 @@
           if (q) {
             return (l.partyName || "").toLowerCase().includes(q) ||
                    (l.code || "").toLowerCase().includes(q) ||
-                   (l.area || "").toLowerCase().includes(q) ||
-                   (l.utr || "").toLowerCase().includes(q);
+                   (l.area || "").toLowerCase().includes(q);
           }
           return true;
         });
@@ -2345,10 +2279,6 @@
           if (l.cash > 0) parts.push("Cash " + formatINR(l.cash));
           if (l.online > 0) parts.push("Online " + formatINR(l.online));
           if (l.cheque > 0) parts.push("Cheque " + formatINR(l.cheque));
-
-          const privateParts = [];
-          if (l.utr) privateParts.push("UTR: " + l.utr);
-          if (l.chequeDate) privateParts.push("Chq Date: " + l.chequeDate);
 
           const isLagging = !l.updated && (nowMs - l.ts >= THREE_DAYS_MS);
           const daysOld = Math.floor((nowMs - l.ts) / (24 * 60 * 60 * 1000));
@@ -2376,7 +2306,6 @@
                 '<div class="item-amount">' + formatINR(l.total) + '</div>' +
               '</div>' +
               '<div class="item-breakdown">' + escapeHtml(parts.join("  +  ")) + '</div>' +
-              (privateParts.length ? '<div class="item-private">' + escapeHtml(privateParts.join("  |  ")) + '</div>' : '') +
               '<div class="item-actions">' +
                 '<button class="chip-btn ' + (l.updated ? 'status-done' : 'status-pending') + '" data-action="toggle" type="button">' +
                   (l.updated ? 'Office Updated' : 'Mark Updated') +
