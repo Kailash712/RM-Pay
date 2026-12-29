@@ -3235,6 +3235,24 @@
         return digits || ("91" + DEFAULT_WA_NUMBER);
       }
 
+      // Helper: resolve missing area/code on older log entries from shops list
+      function resolveEntryMeta(l) {
+        let area = (l.area || "").trim();
+        let code = (l.code || "").trim();
+        if (!area || !code) {
+          const shop = shops.find((s) =>
+            (l.partyId && s.id === l.partyId) ||
+            (code && s.code === code) ||
+            (l.partyName && s.name === l.partyName)
+          );
+          if (shop) {
+            if (!area) area = (shop.area || "").trim();
+            if (!code) code = (shop.code || "").trim();
+          }
+        }
+        return { area, code: code || "NEW" };
+      }
+
       // End-of-Day 1-Tap WhatsApp Summary (Today or Selected Date)
       function sendDaySummaryToSelf() {
         const targetIso = selectedLogDate || getLocalDateISO();
@@ -3269,9 +3287,14 @@
           if (o > 0) modeParts.push(formatRupee(o) + " Online");
           if (q > 0) modeParts.push(formatRupee(q) + " Cheque");
 
-          const pName = l.area ? (l.partyName + " | " + l.area) : l.partyName;
+          const meta = resolveEntryMeta(l);
+          const headerParts = [l.partyName];
+          if (meta.area) headerParts.push(meta.area);
+          if (meta.code) headerParts.push(meta.code);
+
           const lTag = formatLessLine(l.lessAmt, l.lessReason);
-          return (i + 1) + ". " + pName + " - " + modeParts.join(" + ") + (lTag ? " (" + lTag + ")" : "");
+          const payLine = "   " + modeParts.join(" + ") + (lTag ? " | " + lTag : "");
+          return (i + 1) + ". " + headerParts.join(" | ") + "\n" + payLine;
         });
 
         const totalLines = [];
@@ -3279,10 +3302,10 @@
         if (onlineTot > 0) totalLines.push("Online: " + formatRupee(onlineTot));
         if (chequeTot > 0) totalLines.push("Cheque: " + formatRupee(chequeTot));
         const pWord = dayEntries.length === 1 ? "party" : "parties";
-        totalLines.push("Total: " + formatRupee(grandTot) + " (" + dayEntries.length + " " + pWord + ")");
+        totalLines.push("*Total: " + formatRupee(grandTot) + " (" + dayEntries.length + " " + pWord + ")*");
 
         const reportText =
-          "RM Collection | " + dateTitle + "\n\n" +
+          "*RM Collection | " + dateTitle + "*\n\n" +
           partyLines.join("\n") + "\n\n" +
           totalLines.join("\n");
 
