@@ -2799,6 +2799,319 @@
       box-shadow: 0 0 0 2.5px #2563EB, 0 4px 12px rgba(37, 99, 235, 0.4);
     }
 
+
+    /* ==================== v25 ENHANCED iPHONE LIQUID GLASS + SLIDING/DRAGGABLE DOCK PILL ==================== */
+    body {
+      background:
+        radial-gradient(circle at 14% 8%, rgba(219, 228, 242, 0.82) 0%, rgba(244, 247, 251, 0) 44%),
+        radial-gradient(circle at 88% 22%, rgba(226, 232, 240, 0.78) 0%, rgba(244, 247, 251, 0) 46%),
+        radial-gradient(circle at 50% 92%, rgba(214, 224, 238, 0.72) 0%, rgba(244, 247, 251, 0) 52%),
+        linear-gradient(180deg, #EDF1F7 0%, #F5F7FA 50%, #E8EEF5 100%);
+      background-attachment: fixed;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.58);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      backdrop-filter: blur(28px) saturate(210%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 4px 20px rgba(15, 23, 42, 0.055),
+        inset 0 -1px 0 rgba(203, 213, 225, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .card,
+    .summary-card,
+    .log-card,
+    .shop-card,
+    .seq-toolbar {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.54) 100%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      box-shadow:
+        0 8px 26px rgba(15, 23, 42, 0.065),
+        0 1.5px 4px rgba(15, 23, 42, 0.045),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+    }
+
+    .shop-card.is-revisit {
+      border: 1.5px dashed rgba(0, 0, 0, 0.78);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.66) 100%);
+    }
+
+    .shop-card.is-done {
+      border-color: rgba(167, 243, 208, 0.96);
+      background: linear-gradient(165deg, rgba(246, 255, 250, 0.78) 0%, rgba(236, 253, 245, 0.58) 100%);
+    }
+
+    .text-input,
+    .amt-row,
+    .less-input,
+    .caption-preview,
+    .selected-party,
+    .photo-preview {
+      background: rgba(241, 245, 250, 0.68);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1.5px 3px rgba(15, 23, 42, 0.05),
+        0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+    }
+
+    .text-input:focus,
+    .amt-row:focus-within,
+    .less-input:focus {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #000000;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .pill-btn,
+    .icon-btn,
+    .s-btn,
+    .area-pill,
+    .filter-pill,
+    .mode-pill,
+    .recent-chip,
+    .secondary-btn,
+    .gallery-btn,
+    .sp-change,
+    .near-pill-btn,
+    .seq-mini-btn,
+    .mini-icon-btn,
+    .status-pill,
+    .code-tag,
+    .load-more-btn,
+    .danger-btn,
+    .date-input,
+    .plus-btn,
+    .rmap-btn,
+    .rmap-fab,
+    .modal-close {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 241, 248, 0.58) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(195%);
+      backdrop-filter: blur(18px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 3px 10px rgba(15, 23, 42, 0.065),
+        0 0 0 0.75px rgba(148, 163, 184, 0.28),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+      transition: transform 0.14s cubic-bezier(0.32, 1.25, 0.5, 1), box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .primary-btn,
+    .snap-btn,
+    .pill-btn.black,
+    .s-btn.black,
+    .s-btn.revisit-on,
+    .area-pill.active,
+    .area-pill.revisit-pill.active,
+    .filter-pill.active,
+    .mode-pill.active,
+    .less-chip.active,
+    .near-pill-btn.active,
+    .mini-icon-btn.black,
+    .rmap-btn.primary,
+    .rmap-btn.revisit-on,
+    .rmap-fab.active {
+      background: linear-gradient(180deg, rgba(46, 46, 52, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.22),
+        0 1px 2px rgba(0, 0, 0, 0.16),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .pill-btn.qr,
+    .status-pill.sent,
+    .loc-pin-btn.has-loc,
+    .s-btn.done-on,
+    .rmap-btn.done-on,
+    .rmap-fab.gps-on,
+    .rmap-chip.live,
+    .dist-badge.here,
+    .visit-badge.done {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.86) 0%, rgba(209, 250, 229, 0.66) 100%);
+      -webkit-backdrop-filter: blur(16px) saturate(190%);
+      backdrop-filter: blur(16px) saturate(190%);
+      color: var(--green-ink);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 3px 10px rgba(6, 95, 70, 0.1),
+        0 0 0 0.75px rgba(167, 243, 208, 0.95),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* EXACT iPHONE iOS 26 LIQUID GLASS FLOATING BOTTOM DOCK + SLIDING DROPLET PILL */
+    .bottom-nav {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + var(--safe-bottom));
+      max-width: 532px;
+      margin: 0 auto;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(244, 248, 255, 0.48) 100%);
+      -webkit-backdrop-filter: blur(34px) saturate(225%);
+      backdrop-filter: blur(34px) saturate(225%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.15),
+        0 2px 8px rgba(15, 23, 42, 0.06),
+        0 0 0 0.75px rgba(148, 163, 184, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 5px;
+      gap: 4px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.28s cubic-bezier(0.28, 1.2, 0.4, 1), box-shadow 0.25s ease;
+    }
+
+    .bottom-nav.scrolled {
+      box-shadow:
+        0 18px 42px rgba(15, 23, 42, 0.20),
+        0 2px 10px rgba(15, 23, 42, 0.08),
+        0 0 0 0.75px rgba(148, 163, 184, 0.34),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-glass-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      width: 24%;
+      z-index: 1;
+      border-radius: 24px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(44, 44, 50, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.24),
+        0 1px 3px rgba(0, 0, 0, 0.16),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.35);
+      transform-origin: center center;
+      will-change: transform, width;
+      transition:
+        transform 0.44s cubic-bezier(0.28, 1.24, 0.38, 1),
+        width 0.36s cubic-bezier(0.28, 1.16, 0.38, 1),
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .nav-glass-pill.is-dragging {
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+      background: linear-gradient(180deg, rgba(32, 32, 38, 0.78) 0%, rgba(0, 0, 0, 0.84) 100%);
+      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      backdrop-filter: blur(10px) saturate(180%);
+      border-color: rgba(255, 255, 255, 0.46);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.22),
+        inset 0 2px 2px rgba(255, 255, 255, 0.48),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-glass-pill.no-anim {
+      transition: none !important;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 2;
+      border-radius: 24px;
+      padding: 7px 4px;
+      color: #52525B;
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      transition: color 0.22s ease, transform 0.22s cubic-bezier(0.32, 1.35, 0.5, 1);
+    }
+
+    .nav-btn svg {
+      transition: transform 0.28s cubic-bezier(0.32, 1.45, 0.45, 1);
+    }
+
+    .nav-btn.active {
+      color: #FFFFFF;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .nav-btn.active svg {
+      transform: scale(1.09);
+    }
+
+    /* Smooth Sliding Glass Pill on Route Today | Revisit Segmented Switch */
+    .route-seg {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(240, 244, 250, 0.48) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      backdrop-filter: blur(22px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.06),
+        0 0 0 0.75px rgba(148, 163, 184, 0.24),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .seg-glass-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 48%;
+      z-index: 1;
+      border-radius: 12px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(44, 44, 50, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.20),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
+      will-change: transform, width;
+      transition: transform 0.38s cubic-bezier(0.28, 1.22, 0.38, 1), width 0.32s cubic-bezier(0.28, 1.15, 0.38, 1);
+    }
+
+    .route-seg-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent !important;
+      box-shadow: none !important;
+      transition: color 0.22s ease;
+    }
+
+    .route-seg-btn.active {
+      color: #FFFFFF;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Smooth Tab Content Entrance */
+    @keyframes rmTabFadeIn {
+      from { opacity: 0.45; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view.active {
+      animation: rmTabFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
   </style>
 </head>
 <body>
@@ -3013,6 +3326,7 @@
       </div>
 
       <div class="route-seg" id="routeSeg">
+        <div class="seg-glass-pill" id="segGlassPill" aria-hidden="true"></div>
         <button id="segTodayBtn" class="route-seg-btn active" data-rseg="today" type="button">Today (0)</button>
         <button id="segRevisitBtn" class="route-seg-btn" data-rseg="revisit" type="button">Revisit (0)</button>
       </div>
@@ -3053,8 +3367,9 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAV (FLOATING iPHONE GLASS DOCK — 4 TABS) -->
-  <nav class="bottom-nav">
+  <!-- BOTTOM NAV (FLOATING iPHONE LIQUID GLASS DOCK — 4 TABS + SLIDING PILL) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="nav-glass-pill" id="navGlassPill" aria-hidden="true"></div>
     <button class="nav-btn active" data-tab="pay" type="button">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
       Pay
@@ -3353,7 +3668,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "v24";
+      const APP_VERSION = "v25";
       const BASE_MAP_URL = "https://maps.google.com/?q=13.022473,77.650323";
       const DEFAULT_WA_NUMBER = "7558614960";
       const DRAFT_PHOTO_KEY = "__draft_photo__";
@@ -4843,24 +5158,176 @@
         }
       }
 
-      function switchTab(tab) {
+      const bottomNavEl = document.getElementById("bottomNav");
+      const navGlassPillEl = document.getElementById("navGlassPill");
+      const segGlassPillEl = document.getElementById("segGlassPill");
+      const navBtns = Array.from(document.querySelectorAll("#bottomNav .nav-btn"));
+      let navGlideTimer = null;
+
+      function positionSegPill(instant) {
+        if (!segGlassPillEl || !routeSeg) return;
+        const activeBtn = routeSubTab === "revisit" ? segRevisitBtn : segTodayBtn;
+        if (!activeBtn || activeBtn.offsetWidth === 0) return;
+        if (instant) segGlassPillEl.style.transition = "none";
+        segGlassPillEl.style.width = activeBtn.offsetWidth + "px";
+        segGlassPillEl.style.transform = "translate3d(" + activeBtn.offsetLeft + "px, 0, 0)";
+        if (instant) {
+          void segGlassPillEl.offsetWidth;
+          segGlassPillEl.style.transition = "";
+        }
+      }
+
+      function positionNavPill(tab, opts) {
+        if (!navGlassPillEl || !bottomNavEl) return;
+        const targetBtn = navBtns.find((b) => b.dataset.tab === tab) || navBtns[0];
+        if (!targetBtn || targetBtn.offsetWidth === 0) return;
+        const x = targetBtn.offsetLeft;
+        const w = targetBtn.offsetWidth;
+        const instant = Boolean(opts && opts.instant);
+        const animateStretch = Boolean(opts && opts.stretch);
+
+        clearTimeout(navGlideTimer);
+        if (instant) {
+          navGlassPillEl.classList.add("no-anim");
+          navGlassPillEl.style.width = w + "px";
+          navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1, 1)";
+          void navGlassPillEl.offsetWidth;
+          navGlassPillEl.classList.remove("no-anim");
+          return;
+        }
+
+        navGlassPillEl.style.width = w + "px";
+        if (animateStretch) {
+          navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1.07, 0.94)";
+          navGlideTimer = setTimeout(() => {
+            navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1, 1)";
+          }, 170);
+        } else {
+          navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1, 1)";
+        }
+      }
+
+      function switchTab(tab, fromDrag) {
+        const changed = tab !== activeTab;
         activeTab = tab;
         document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
         document.getElementById("view-" + tab).classList.add("active");
-        document.querySelectorAll(".nav-btn").forEach((b) => {
+        navBtns.forEach((b) => {
           b.classList.toggle("active", b.dataset.tab === tab);
         });
+        positionNavPill(tab, { stretch: changed && !fromDrag });
         updateHeader();
         saveUiState();
         if (tab === "log") { renderLog(); PhotoDB.scanAll().then(() => { if (activeTab === "log") renderLog(); }); }
-        if (tab === "route") renderRoute();
+        if (tab === "route") {
+          renderRoute();
+          requestAnimationFrame(() => positionSegPill(true));
+        }
         if (tab === "shops") renderShopsTab();
         window.scrollTo(0, 0);
       }
 
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      // iPhone iOS 26 Liquid Glass Touch-Drag / Scrub on Bottom Dock
+      let navTouchActive = false;
+      let navDidDrag = false;
+      let navStartX = 0;
+      let navStartLeft = 0;
+      let navPillWidth = 0;
+      let navHoverTab = activeTab;
+      let navSkipClickUntil = 0;
+
+      function getTabAtClientX(clientX) {
+        let best = navBtns[0];
+        let bestDist = Infinity;
+        for (let i = 0; i < navBtns.length; i++) {
+          const r = navBtns[i].getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const d = Math.abs(clientX - cx);
+          if (d < bestDist) {
+            bestDist = d;
+            best = navBtns[i];
+          }
+        }
+        return best;
+      }
+
+      bottomNavEl.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        navTouchActive = true;
+        navDidDrag = false;
+        navStartX = t.clientX;
+        const curBtn = navBtns.find((b) => b.dataset.tab === activeTab) || navBtns[0];
+        navStartLeft = curBtn ? curBtn.offsetLeft : 5;
+        navPillWidth = curBtn ? curBtn.offsetWidth : 72;
+        navHoverTab = activeTab;
+      }, { passive: true });
+
+      bottomNavEl.addEventListener("touchmove", (e) => {
+        if (!navTouchActive || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - navStartX;
+        if (!navDidDrag && Math.abs(dx) > 7) {
+          navDidDrag = true;
+          clearTimeout(navGlideTimer);
+          navGlassPillEl.classList.add("is-dragging");
+        }
+        if (!navDidDrag) return;
+        e.preventDefault();
+
+        const dockRect = bottomNavEl.getBoundingClientRect();
+        const minX = 5;
+        const maxX = Math.max(minX, bottomNavEl.clientWidth - navPillWidth - 5);
+        // Track finger center directly like iOS 26 Liquid Glass lens
+        const rawX = (t.clientX - dockRect.left) - (navPillWidth / 2);
+        const clampedX = Math.max(minX, Math.min(maxX, rawX));
+        navGlassPillEl.style.width = navPillWidth + "px";
+        navGlassPillEl.style.transform = "translate3d(" + clampedX.toFixed(1) + "px, 0, 0) scale(1.06, 1.09)";
+
+        const overBtn = getTabAtClientX(t.clientX);
+        if (overBtn && overBtn.dataset.tab !== navHoverTab) {
+          navHoverTab = overBtn.dataset.tab;
+          navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === navHoverTab));
+          try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+        }
+      }, { passive: false });
+
+      function endNavDrag() {
+        if (!navTouchActive) return;
+        navTouchActive = false;
+        if (navDidDrag) {
+          navDidDrag = false;
+          navSkipClickUntil = Date.now() + 320;
+          navGlassPillEl.classList.remove("is-dragging");
+          const target = navHoverTab || activeTab;
+          if (target !== activeTab) {
+            switchTab(target, true);
+          } else {
+            navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === activeTab));
+            positionNavPill(activeTab, { stretch: false });
+          }
+        }
+      }
+
+      bottomNavEl.addEventListener("touchend", endNavDrag, { passive: true });
+      bottomNavEl.addEventListener("touchcancel", endNavDrag, { passive: true });
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (Date.now() < navSkipClickUntil) return;
+          try { if (navigator.vibrate) navigator.vibrate(6); } catch (err) {}
+          switchTab(btn.dataset.tab, false);
+        });
       });
+
+      window.addEventListener("resize", () => {
+        positionNavPill(activeTab, { instant: true });
+        if (activeTab === "route") positionSegPill(true);
+      });
+
+      window.addEventListener("scroll", () => {
+        bottomNavEl.classList.toggle("scrolled", window.scrollY > 14);
+      }, { passive: true });
 
       // ==================== PAY TAB: PARTY SEARCH & RECENT ====================
       function renderRecentChips() {
@@ -6086,6 +6553,7 @@
         segRevisitBtn.textContent = "Revisit (" + revCodes.length + ")";
         segTodayBtn.classList.toggle("active", routeSubTab === "today");
         segRevisitBtn.classList.toggle("active", routeSubTab === "revisit");
+        requestAnimationFrame(() => positionSegPill(false));
         batchBanner.classList.remove("visible");
 
         if (routeSubTab === "revisit") {
@@ -7995,6 +8463,10 @@
       updateHeader();
       renderRoute();
       renderShopsTab();
+      requestAnimationFrame(() => {
+        positionNavPill(activeTab, { instant: true });
+        positionSegPill(true);
+      });
       PhotoDB.scanAll().then(() => {
         if (activeTab === "log") renderLog();
       });
