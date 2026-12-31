@@ -2426,73 +2426,118 @@
     .rmap-seq-row.done .rmap-seq-num { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-ink); }
 
 
-    /* ==================== v24 iPHONE LIQUID GLASS THEME (DAY MODE, JET-BLACK + SOFT-GREEN) ==================== */
-    body {
-      background: linear-gradient(180deg, #F1F4F9 0%, #F7F8FA 48%, #EEF1F6 100%);
-      background-attachment: fixed;
+    /* ==================== v26 TRUE iPHONE iOS 26 LIQUID GLASS THEME (MONOCHROME DAY MODE + SOFT GREEN) ==================== */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-bg-clear: rgba(255, 255, 255, 0.42);
+      --glass-rim-top: rgba(255, 255, 255, 0.98);
+      --glass-rim-bot: rgba(255, 255, 255, 0.65);
+      --glass-stroke: rgba(0, 0, 0, 0.085);
     }
 
+    /* Subtle monochrome studio canvas so transparent glass refraction & lifted edges actually show cleanly */
+    body {
+      background:
+        radial-gradient(ellipse 85% 45% at 15% 4%, rgba(255, 255, 255, 0.95) 0%, rgba(236, 238, 242, 0) 68%),
+        radial-gradient(ellipse 75% 48% at 88% 28%, rgba(218, 222, 229, 0.55) 0%, rgba(236, 238, 242, 0) 70%),
+        radial-gradient(ellipse 90% 45% at 45% 96%, rgba(214, 218, 226, 0.58) 0%, rgba(236, 238, 242, 0) 72%),
+        linear-gradient(180deg, #EAEDF2 0%, #F1F3F6 48%, #E5E8EE 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft ambient bottom veil so scrolling cards glide smoothly under the lifted glass dock */
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(56px + var(--safe-bottom));
+      background: linear-gradient(180deg, rgba(236, 239, 244, 0) 0%, rgba(234, 237, 242, 0.68) 100%);
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Floating Frosted Top Header */
     .topbar {
-      background: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      backdrop-filter: blur(22px) saturate(185%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.045), inset 0 -1px 0 rgba(226, 232, 240, 0.75);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      backdrop-filter: blur(28px) saturate(210%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 6px 22px rgba(0, 0, 0, 0.055),
+        0 1px 0 rgba(0, 0, 0, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.75);
     }
 
     .main {
-      padding: 12px 14px calc(102px + var(--safe-bottom));
+      padding: 12px 14px calc(114px + var(--safe-bottom));
     }
 
-    /* Frosted Glass Cards */
+    /* Raised iOS 26 Liquid Glass Cards (Visible depth, bevelled specular rim & glossy top arc) */
     .card,
     .summary-card,
     .log-card,
     .shop-card,
     .seq-toolbar {
-      background: rgba(255, 255, 255, 0.76);
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      backdrop-filter: blur(18px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 18px;
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.48) 56%, rgba(248, 249, 252, 0.62) 100%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
       box-shadow:
-        0 4px 18px rgba(15, 23, 42, 0.048),
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        0 10px 28px rgba(0, 0, 0, 0.07),
+        0 2px 6px rgba(0, 0, 0, 0.045),
+        0 0 0 0.6px rgba(0, 0, 0, 0.065),
+        inset 1px 1.5px 0 rgba(255, 255, 255, 1),
+        inset -1px -1.5px 0 rgba(255, 255, 255, 0.65),
+        inset 0 12px 22px -14px rgba(255, 255, 255, 0.9);
     }
 
     .shop-card.is-revisit {
-      border: 1.5px dashed rgba(0, 0, 0, 0.75);
-      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px dashed rgba(0, 0, 0, 0.78);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.64) 100%);
     }
 
     .shop-card.is-done {
       border-color: rgba(167, 243, 208, 0.95);
-      background: rgba(250, 255, 252, 0.82);
+      background: linear-gradient(160deg, rgba(244, 255, 249, 0.78) 0%, rgba(236, 253, 245, 0.56) 100%);
     }
 
-    /* Glass Inputs */
+    /* Recessed Glass Wells (Inputs, Preview, Selected Party) */
     .text-input,
     .amt-row,
     .less-input,
     .caption-preview,
     .selected-party,
     .photo-preview {
-      background: rgba(244, 246, 250, 0.78);
-      border: 1px solid rgba(226, 232, 240, 0.85);
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 0 rgba(255, 255, 255, 0.9);
-      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(236, 239, 244, 0.62) 0%, rgba(248, 249, 252, 0.52) 100%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.055),
+        inset 0 0 0 0.5px rgba(0, 0, 0, 0.05),
+        0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
     }
 
     .text-input:focus,
     .amt-row:focus-within,
     .less-input:focus {
-      background: rgba(255, 255, 255, 0.96);
-      border-color: #000000;
-      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(0, 0, 0, 0.85);
+      box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.065),
+        0 4px 12px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
-    /* iPhone Liquid Glass Buttons (Secondary / Light Glass) */
+    /* RAISED iOS 26 LIQUID GLASS BUTTONS & PILLS (Floating crystal sheen + lifted edge) */
     .pill-btn,
     .icon-btn,
     .s-btn,
@@ -2515,14 +2560,21 @@
     .rmap-btn,
     .rmap-fab,
     .modal-close {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 246, 250, 0.74) 100%);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      backdrop-filter: blur(14px) saturate(180%);
-      border: 1px solid rgba(212, 216, 224, 0.85);
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.54) 52%, rgba(240, 242, 246, 0.72) 100%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      backdrop-filter: blur(20px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow:
-        0 2px 8px rgba(15, 23, 42, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+        0 5px 14px rgba(0, 0, 0, 0.085),
+        0 1.5px 3px rgba(0, 0, 0, 0.06),
+        0 0 0 0.65px rgba(0, 0, 0, 0.085),
+        inset 1px 1.5px 0 rgba(255, 255, 255, 1),
+        inset -1px -1.5px 0 rgba(255, 255, 255, 0.7);
+      transition:
+        transform 0.22s cubic-bezier(0.3, 1.45, 0.45, 1),
+        box-shadow 0.18s ease,
+        background 0.18s ease;
     }
 
     .pill-btn:active,
@@ -2538,10 +2590,14 @@
     .seq-mini-btn:active,
     .rmap-btn:active,
     .rmap-fab:active {
-      transform: scale(0.96);
+      transform: scale(0.95) translateY(1px);
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.08),
+        0 0 0 0.65px rgba(0, 0, 0, 0.1),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
     }
 
-    /* Jet-Black Glossy Glass Buttons (Primary / Active) */
+    /* RAISED SMOKED JET-BLACK OBSIDIAN LIQUID GLASS (Primary & Active Pills — Locked Pure Black + Specular Glass Arc) */
     .primary-btn,
     .snap-btn,
     .pill-btn.black,
@@ -2557,22 +2613,27 @@
     .rmap-btn.primary,
     .rmap-btn.revisit-on,
     .rmap-fab.active {
-      background: linear-gradient(180deg, rgba(36, 36, 40, 0.92) 0%, rgba(0, 0, 0, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(56, 56, 62, 0.86) 0%, rgba(16, 16, 18, 0.92) 48%, rgba(0, 0, 0, 0.97) 100%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
       color: #FFFFFF;
-      border: 1px solid rgba(0, 0, 0, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        0 8px 20px rgba(0, 0, 0, 0.24),
+        0 2px 5px rgba(0, 0, 0, 0.18),
+        0 0 0 0.5px rgba(0, 0, 0, 0.85),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.10);
     }
 
     .primary-btn:disabled {
-      background: rgba(203, 213, 225, 0.85);
-      border-color: rgba(203, 213, 225, 0.9);
-      color: #FFFFFF;
-      box-shadow: none;
+      background: linear-gradient(180deg, rgba(212, 214, 220, 0.72) 0%, rgba(198, 201, 209, 0.68) 100%);
+      border-color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
     }
 
-    /* Soft Green Glass (ONLY for Sent, QR, Saved Location, Done) */
+    /* RAISED SOFT-GREEN CRYSTAL LIQUID GLASS (ONLY for Sent, QR, Saved Location, Done) */
     .pill-btn.qr,
     .status-pill.sent,
     .loc-pin-btn.has-loc,
@@ -2582,96 +2643,233 @@
     .rmap-chip.live,
     .dist-badge.here,
     .visit-badge.done {
-      background: linear-gradient(180deg, rgba(236, 253, 245, 0.9) 0%, rgba(209, 250, 229, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.90) 0%, rgba(209, 250, 229, 0.64) 55%, rgba(220, 252, 236, 0.78) 100%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      backdrop-filter: blur(20px) saturate(200%);
       color: var(--green-ink);
-      border: 1px solid rgba(167, 243, 208, 0.95);
-      box-shadow: 0 2px 8px rgba(6, 95, 70, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    /* Floating iPhone Liquid Glass Bottom Dock (4 Tabs) */
-    .bottom-nav {
-      left: 12px;
-      right: 12px;
-      bottom: calc(10px + var(--safe-bottom));
-      max-width: 536px;
-      margin: 0 auto;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(26px) saturate(200%);
-      backdrop-filter: blur(26px) saturate(200%);
       border: 1px solid rgba(255, 255, 255, 0.92);
       box-shadow:
-        0 10px 30px rgba(15, 23, 42, 0.12),
-        0 2px 6px rgba(15, 23, 42, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        0 5px 14px rgba(6, 95, 70, 0.12),
+        0 1.5px 3px rgba(6, 95, 70, 0.08),
+        0 0 0 0.75px rgba(167, 243, 208, 0.95),
+        inset 1px 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset -1px -1px 0 rgba(167, 243, 208, 0.6);
+    }
+
+    /* ==================== EXACT iPHONE iOS 26 FLOATING LIQUID GLASS BOTTOM DOCK ==================== */
+    /* Floats noticeably HIGHER above the bottom with crystal-clear glass + raised optical active droplet */
+    .bottom-nav {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(18px + var(--safe-bottom));
+      max-width: 528px;
+      margin: 0 auto;
+      z-index: 40;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(246, 248, 252, 0.48) 100%);
+      -webkit-backdrop-filter: blur(36px) saturate(230%) brightness(1.03);
+      backdrop-filter: blur(36px) saturate(230%) brightness(1.03);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.16),
+        0 5px 14px rgba(0, 0, 0, 0.08),
+        0 0 0 0.65px rgba(0, 0, 0, 0.085),
+        inset 1.5px 2px 1px rgba(255, 255, 255, 1),
+        inset -1.5px -2px 2px rgba(255, 255, 255, 0.72),
+        inset 0 0 18px rgba(255, 255, 255, 0.32);
+      display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 5px;
       gap: 4px;
+      overflow: visible;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.3s cubic-bezier(0.28, 1.25, 0.4, 1), box-shadow 0.25s ease;
+    }
+
+    .bottom-nav.scrolled {
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.20),
+        0 6px 16px rgba(0, 0, 0, 0.10),
+        0 0 0 0.65px rgba(0, 0, 0, 0.10),
+        inset 1.5px 2px 1px rgba(255, 255, 255, 1),
+        inset -1.5px -2px 2px rgba(255, 255, 255, 0.75);
+    }
+
+    /* THE RAISED CRYSTAL LIQUID GLASS DROPLET LENS (Sits visibly lifted ON TOP of the glass bar like real iOS 26!) */
+    .nav-glass-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 24%;
+      z-index: 1;
+      border-radius: 28px;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(255, 255, 255, 0.68) 46%,
+        rgba(238, 240, 245, 0.76) 100%
+      );
+      -webkit-backdrop-filter: blur(12px) saturate(210%);
+      backdrop-filter: blur(12px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.14),
+        0 2px 5px rgba(0, 0, 0, 0.08),
+        0 0 0 0.7px rgba(0, 0, 0, 0.09),
+        inset 0 2px 1.5px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.055),
+        inset 2px 0 3px rgba(255, 255, 255, 0.9),
+        inset -2px 0 3px rgba(255, 255, 255, 0.9);
+      transform-origin: center center;
+      will-change: transform, width;
+      transition: background 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+    }
+
+    /* Curved Specular Light Highlight Arc on top of the Liquid Glass Droplet */
+    .nav-glass-pill::before {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 2px;
+      height: 44%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* Bottom Glass Caustic Rim Glow */
+    .nav-glass-pill::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 2px;
+      height: 22%;
+      border-radius: 999px;
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    /* When pressed or dragged: Droplet LIFTS UP higher & turns crystal optical lens (exact iOS 26 feel!) */
+    .nav-glass-pill.is-lifted {
+      z-index: 3;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.18) 48%,
+        rgba(255, 255, 255, 0.44) 100%
+      );
+      -webkit-backdrop-filter: blur(5px) saturate(260%) contrast(1.08) brightness(1.06);
+      backdrop-filter: blur(5px) saturate(260%) contrast(1.08) brightness(1.06);
+      border: 1.4px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.22),
+        0 4px 10px rgba(0, 0, 0, 0.11),
+        0 0 0 0.75px rgba(0, 0, 0, 0.12),
+        inset 0 2.5px 2px rgba(255, 255, 255, 1),
+        inset 0 -2.5px 4px rgba(255, 255, 255, 0.85),
+        inset 3px 0 6px rgba(255, 255, 255, 0.82),
+        inset -3px 0 6px rgba(255, 255, 255, 0.82);
     }
 
     .nav-btn {
-      border-radius: 20px;
-      padding: 7px 4px;
-      color: #6B7280;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      position: relative;
+      z-index: 2;
+      border-radius: 26px;
+      padding: 8px 4px 7px;
+      color: #71717A;
+      font-weight: 600;
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      transition: color 0.18s ease, transform 0.24s cubic-bezier(0.3, 1.45, 0.45, 1);
     }
 
-    .nav-btn:active {
-      transform: scale(0.95);
+    .nav-btn svg {
+      transition: transform 0.26s cubic-bezier(0.3, 1.5, 0.45, 1), stroke-width 0.18s ease;
     }
 
     .nav-btn.active {
-      background: linear-gradient(180deg, rgba(36, 36, 40, 0.92) 0%, rgba(0, 0, 0, 0.98) 100%);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #000000;
+      font-weight: 700;
+      background: transparent !important;
+      box-shadow: none !important;
+      transform: translateY(-1.5px);
     }
 
-    .modal-sheet {
-      background: rgba(255, 255, 255, 0.92);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
-      backdrop-filter: blur(24px) saturate(185%);
-      border-top: 1px solid rgba(255, 255, 255, 0.96);
-      border-radius: 24px 24px 0 0;
+    .nav-btn.active svg {
+      stroke-width: 2.4;
+      transform: scale(1.1);
     }
 
-    .toast {
-      bottom: calc(88px + var(--safe-bottom));
-      background: rgba(17, 17, 19, 0.88);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Route Tab Segmented Switch + Paste Bar */
+    /* Route Tab Today | Revisit — Matching iOS 26 Raised Crystal Liquid Glass Segmented Switch */
     .route-seg {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       padding: 4px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 18px;
       margin-bottom: 10px;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(236, 240, 246, 0.42) 100%);
+      -webkit-backdrop-filter: blur(24px) saturate(210%);
+      backdrop-filter: blur(24px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.065),
+        0 0 0 0.6px rgba(0, 0, 0, 0.07),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.04);
+      overflow: visible;
+    }
+
+    .seg-glass-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 48%;
+      z-index: 1;
+      border-radius: 14px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.68) 55%, rgba(242, 244, 248, 0.80) 100%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.12),
+        0 1.5px 3px rgba(0, 0, 0, 0.07),
+        0 0 0 0.6px rgba(0, 0, 0, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      will-change: transform, width;
+      transition: transform 0.42s cubic-bezier(0.28, 1.28, 0.38, 1), width 0.32s cubic-bezier(0.28, 1.15, 0.38, 1);
     }
 
     .route-seg-btn {
+      position: relative;
+      z-index: 2;
       height: 36px;
       border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text-muted);
+      border-radius: 14px;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #71717A;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .route-seg-btn.active {
-      background: linear-gradient(180deg, rgba(36, 36, 40, 0.92) 0%, rgba(0, 0, 0, 0.98) 100%);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #000000;
+      font-weight: 700;
+      transform: translateY(-0.5px);
+      background: transparent !important;
+      box-shadow: none !important;
     }
 
     .paste-seq-row {
@@ -2685,7 +2883,54 @@
       min-width: 0;
     }
 
-    /* v24 MapLibre Clean Full-Viewport + Turn Card */
+    /* Floating Liquid Glass Bottom Sheets & Modals */
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.28);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-sheet {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 248, 252, 0.78) 100%);
+      -webkit-backdrop-filter: blur(34px) saturate(215%);
+      backdrop-filter: blur(34px) saturate(215%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-bottom: none;
+      border-radius: 28px 28px 0 0;
+      box-shadow:
+        0 -12px 36px rgba(0, 0, 0, 0.14),
+        inset 0 2px 1px rgba(255, 255, 255, 1);
+    }
+
+    .modal-sheet::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.16);
+      margin: -4px auto 12px;
+    }
+
+    .toast {
+      bottom: calc(96px + var(--safe-bottom));
+      background: linear-gradient(180deg, rgba(36, 36, 40, 0.86) 0%, rgba(0, 0, 0, 0.92) 100%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    /* v26 MapLibre Clean Full-Viewport + Liquid Glass Map Controls & Turn Card */
+    .rmap-top {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+      -webkit-backdrop-filter: blur(26px) saturate(210%);
+      backdrop-filter: blur(26px) saturate(210%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
     .rmap-stage {
       position: absolute;
       inset: 0;
@@ -2708,14 +2953,16 @@
       left: 10px;
       right: 58px;
       z-index: 510;
-      background: rgba(15, 15, 18, 0.88);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
+      background: linear-gradient(180deg, rgba(32, 32, 36, 0.84) 0%, rgba(0, 0, 0, 0.90) 100%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      backdrop-filter: blur(22px) saturate(190%);
       color: #FFFFFF;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 8px 11px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -2735,7 +2982,7 @@
 
     .rmap-turn-next {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.78);
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -2745,9 +2992,9 @@
     .rmap-speak-btn {
       height: 32px;
       padding: 0 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       font-size: 11.5px;
       font-weight: 700;
@@ -2759,18 +3006,27 @@
     }
 
     .rmap-speak-btn:active {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.30);
     }
 
     .rmap-hud-left {
       top: 66px;
     }
 
+    .rmap-chip {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      backdrop-filter: blur(20px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
     .rmap-drawer {
-      background: rgba(255, 255, 255, 0.9);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      backdrop-filter: blur(22px) saturate(185%);
-      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(246, 248, 252, 0.78) 100%);
+      -webkit-backdrop-filter: blur(30px) saturate(215%);
+      backdrop-filter: blur(30px) saturate(215%);
+      border-top: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 1);
       max-height: 44vh;
     }
 
@@ -2780,7 +3036,7 @@
       padding: 0 8px;
       border-radius: 999px;
       border: 1px dashed var(--ink);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--ink);
       font-size: 11px;
       font-weight: 700;
@@ -2799,317 +3055,14 @@
       box-shadow: 0 0 0 2.5px #2563EB, 0 4px 12px rgba(37, 99, 235, 0.4);
     }
 
-
-    /* ==================== v25 ENHANCED iPHONE LIQUID GLASS + SLIDING/DRAGGABLE DOCK PILL ==================== */
-    body {
-      background:
-        radial-gradient(circle at 14% 8%, rgba(219, 228, 242, 0.82) 0%, rgba(244, 247, 251, 0) 44%),
-        radial-gradient(circle at 88% 22%, rgba(226, 232, 240, 0.78) 0%, rgba(244, 247, 251, 0) 46%),
-        radial-gradient(circle at 50% 92%, rgba(214, 224, 238, 0.72) 0%, rgba(244, 247, 251, 0) 52%),
-        linear-gradient(180deg, #EDF1F7 0%, #F5F7FA 50%, #E8EEF5 100%);
-      background-attachment: fixed;
-    }
-
-    .topbar {
-      background: rgba(255, 255, 255, 0.58);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      backdrop-filter: blur(28px) saturate(210%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 4px 20px rgba(15, 23, 42, 0.055),
-        inset 0 -1px 0 rgba(203, 213, 225, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    }
-
-    .card,
-    .summary-card,
-    .log-card,
-    .shop-card,
-    .seq-toolbar {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.54) 100%);
-      -webkit-backdrop-filter: blur(24px) saturate(200%);
-      backdrop-filter: blur(24px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 20px;
-      box-shadow:
-        0 8px 26px rgba(15, 23, 42, 0.065),
-        0 1.5px 4px rgba(15, 23, 42, 0.045),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.05);
-    }
-
-    .shop-card.is-revisit {
-      border: 1.5px dashed rgba(0, 0, 0, 0.78);
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.66) 100%);
-    }
-
-    .shop-card.is-done {
-      border-color: rgba(167, 243, 208, 0.96);
-      background: linear-gradient(165deg, rgba(246, 255, 250, 0.78) 0%, rgba(236, 253, 245, 0.58) 100%);
-    }
-
-    .text-input,
-    .amt-row,
-    .less-input,
-    .caption-preview,
-    .selected-party,
-    .photo-preview {
-      background: rgba(241, 245, 250, 0.68);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        inset 0 1.5px 3px rgba(15, 23, 42, 0.05),
-        0 1px 0 rgba(255, 255, 255, 0.95);
-      border-radius: 14px;
-    }
-
-    .text-input:focus,
-    .amt-row:focus-within,
-    .less-input:focus {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: #000000;
-      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 1);
-    }
-
-    .pill-btn,
-    .icon-btn,
-    .s-btn,
-    .area-pill,
-    .filter-pill,
-    .mode-pill,
-    .recent-chip,
-    .secondary-btn,
-    .gallery-btn,
-    .sp-change,
-    .near-pill-btn,
-    .seq-mini-btn,
-    .mini-icon-btn,
-    .status-pill,
-    .code-tag,
-    .load-more-btn,
-    .danger-btn,
-    .date-input,
-    .plus-btn,
-    .rmap-btn,
-    .rmap-fab,
-    .modal-close {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 241, 248, 0.58) 100%);
-      -webkit-backdrop-filter: blur(18px) saturate(195%);
-      backdrop-filter: blur(18px) saturate(195%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 3px 10px rgba(15, 23, 42, 0.065),
-        0 0 0 0.75px rgba(148, 163, 184, 0.28),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-      transition: transform 0.14s cubic-bezier(0.32, 1.25, 0.5, 1), box-shadow 0.16s ease, background 0.16s ease;
-    }
-
-    .primary-btn,
-    .snap-btn,
-    .pill-btn.black,
-    .s-btn.black,
-    .s-btn.revisit-on,
-    .area-pill.active,
-    .area-pill.revisit-pill.active,
-    .filter-pill.active,
-    .mode-pill.active,
-    .less-chip.active,
-    .near-pill-btn.active,
-    .mini-icon-btn.black,
-    .rmap-btn.primary,
-    .rmap-btn.revisit-on,
-    .rmap-fab.active {
-      background: linear-gradient(180deg, rgba(46, 46, 52, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.22),
-        0 1px 2px rgba(0, 0, 0, 0.16),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.30),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-    }
-
-    .pill-btn.qr,
-    .status-pill.sent,
-    .loc-pin-btn.has-loc,
-    .s-btn.done-on,
-    .rmap-btn.done-on,
-    .rmap-fab.gps-on,
-    .rmap-chip.live,
-    .dist-badge.here,
-    .visit-badge.done {
-      background: linear-gradient(180deg, rgba(236, 253, 245, 0.86) 0%, rgba(209, 250, 229, 0.66) 100%);
-      -webkit-backdrop-filter: blur(16px) saturate(190%);
-      backdrop-filter: blur(16px) saturate(190%);
-      color: var(--green-ink);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 3px 10px rgba(6, 95, 70, 0.1),
-        0 0 0 0.75px rgba(167, 243, 208, 0.95),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
-    }
-
-    /* EXACT iPHONE iOS 26 LIQUID GLASS FLOATING BOTTOM DOCK + SLIDING DROPLET PILL */
-    .bottom-nav {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(12px + var(--safe-bottom));
-      max-width: 532px;
-      margin: 0 auto;
-      border-radius: 30px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(244, 248, 255, 0.48) 100%);
-      -webkit-backdrop-filter: blur(34px) saturate(225%);
-      backdrop-filter: blur(34px) saturate(225%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 14px 36px rgba(15, 23, 42, 0.15),
-        0 2px 8px rgba(15, 23, 42, 0.06),
-        0 0 0 0.75px rgba(148, 163, 184, 0.28),
-        inset 0 1.5px 1px rgba(255, 255, 255, 1),
-        inset 0 -1.5px 2px rgba(15, 23, 42, 0.05);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 5px;
-      gap: 4px;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      transition: transform 0.28s cubic-bezier(0.28, 1.2, 0.4, 1), box-shadow 0.25s ease;
-    }
-
-    .bottom-nav.scrolled {
-      box-shadow:
-        0 18px 42px rgba(15, 23, 42, 0.20),
-        0 2px 10px rgba(15, 23, 42, 0.08),
-        0 0 0 0.75px rgba(148, 163, 184, 0.34),
-        inset 0 1.5px 1px rgba(255, 255, 255, 1),
-        inset 0 -1.5px 2px rgba(15, 23, 42, 0.06);
-    }
-
-    .nav-glass-pill {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      left: 0;
-      width: 24%;
-      z-index: 1;
-      border-radius: 24px;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(44, 44, 50, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.24),
-        0 1px 3px rgba(0, 0, 0, 0.16),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
-        inset 0 -1.5px 2px rgba(0, 0, 0, 0.35);
-      transform-origin: center center;
-      will-change: transform, width;
-      transition:
-        transform 0.44s cubic-bezier(0.28, 1.24, 0.38, 1),
-        width 0.36s cubic-bezier(0.28, 1.16, 0.38, 1),
-        background 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .nav-glass-pill.is-dragging {
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-      background: linear-gradient(180deg, rgba(32, 32, 38, 0.78) 0%, rgba(0, 0, 0, 0.84) 100%);
-      -webkit-backdrop-filter: blur(10px) saturate(180%);
-      backdrop-filter: blur(10px) saturate(180%);
-      border-color: rgba(255, 255, 255, 0.46);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.28),
-        0 0 0 1px rgba(255, 255, 255, 0.22),
-        inset 0 2px 2px rgba(255, 255, 255, 0.48),
-        inset 0 -2px 3px rgba(255, 255, 255, 0.14);
-    }
-
-    .nav-glass-pill.no-anim {
-      transition: none !important;
-    }
-
-    .nav-btn {
-      position: relative;
-      z-index: 2;
-      border-radius: 24px;
-      padding: 7px 4px;
-      color: #52525B;
-      background: transparent !important;
-      box-shadow: none !important;
-      border: none !important;
-      transition: color 0.22s ease, transform 0.22s cubic-bezier(0.32, 1.35, 0.5, 1);
-    }
-
-    .nav-btn svg {
-      transition: transform 0.28s cubic-bezier(0.32, 1.45, 0.45, 1);
-    }
-
-    .nav-btn.active {
-      color: #FFFFFF;
-      background: transparent !important;
-      box-shadow: none !important;
-    }
-
-    .nav-btn.active svg {
-      transform: scale(1.09);
-    }
-
-    /* Smooth Sliding Glass Pill on Route Today | Revisit Segmented Switch */
-    .route-seg {
-      position: relative;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(240, 244, 250, 0.48) 100%);
-      -webkit-backdrop-filter: blur(22px) saturate(200%);
-      backdrop-filter: blur(22px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow:
-        0 4px 14px rgba(15, 23, 42, 0.06),
-        0 0 0 0.75px rgba(148, 163, 184, 0.24),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
-    }
-
-    .seg-glass-pill {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 0;
-      width: 48%;
-      z-index: 1;
-      border-radius: 12px;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(44, 44, 50, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.20),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.30);
-      will-change: transform, width;
-      transition: transform 0.38s cubic-bezier(0.28, 1.22, 0.38, 1), width 0.32s cubic-bezier(0.28, 1.15, 0.38, 1);
-    }
-
-    .route-seg-btn {
-      position: relative;
-      z-index: 2;
-      background: transparent !important;
-      box-shadow: none !important;
-      transition: color 0.22s ease;
-    }
-
-    .route-seg-btn.active {
-      color: #FFFFFF;
-      background: transparent !important;
-      box-shadow: none !important;
-    }
-
     /* Smooth Tab Content Entrance */
     @keyframes rmTabFadeIn {
-      from { opacity: 0.45; transform: translateY(4px); }
+      from { opacity: 0.52; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .view.active {
-      animation: rmTabFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: rmTabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
   </style>
@@ -3668,7 +3621,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "v25";
+      const APP_VERSION = "v26";
       const BASE_MAP_URL = "https://maps.google.com/?q=13.022473,77.650323";
       const DEFAULT_WA_NUMBER = "7558614960";
       const DRAFT_PHOTO_KEY = "__draft_photo__";
@@ -5162,7 +5115,68 @@
       const navGlassPillEl = document.getElementById("navGlassPill");
       const segGlassPillEl = document.getElementById("segGlassPill");
       const navBtns = Array.from(document.querySelectorAll("#bottomNav .nav-btn"));
-      let navGlideTimer = null;
+
+      // True 60fps iOS 26 Liquid Glass Droplet Spring Physics Engine
+      const navSpring = {
+        x: 5,
+        vx: 0,
+        targetX: 5,
+        w: 76,
+        targetW: 76,
+        lift: 0,       // 0 = resting raised crystal capsule, 1 = lifted optical lens droplet
+        targetLift: 0,
+        rafId: null,
+        dragging: false
+      };
+
+      function renderNavPillFrame() {
+        if (!navGlassPillEl) return;
+        const speed = Math.min(26, Math.abs(navSpring.vx));
+        const stretchX = 1 + (navSpring.lift * 0.11) + (speed * 0.0085);
+        const stretchY = 1 + (navSpring.lift * 0.15) - (speed * 0.0045);
+        const liftY = -(navSpring.lift * 4.5);
+        navGlassPillEl.style.width = navSpring.w.toFixed(1) + "px";
+        navGlassPillEl.style.transform =
+          "translate3d(" + navSpring.x.toFixed(2) + "px, " + liftY.toFixed(2) + "px, 0) " +
+          "scale(" + stretchX.toFixed(3) + ", " + stretchY.toFixed(3) + ")";
+      }
+
+      function stepNavSpring() {
+        const stiffness = navSpring.dragging ? 0.34 : 0.20;
+        const damping = navSpring.dragging ? 0.68 : 0.72;
+
+        const forceX = (navSpring.targetX - navSpring.x) * stiffness;
+        navSpring.vx = (navSpring.vx + forceX) * damping;
+        navSpring.x += navSpring.vx;
+        navSpring.w += (navSpring.targetW - navSpring.w) * 0.28;
+        navSpring.lift += (navSpring.targetLift - navSpring.lift) * 0.26;
+
+        renderNavPillFrame();
+
+        const settled =
+          !navSpring.dragging &&
+          Math.abs(navSpring.targetX - navSpring.x) < 0.18 &&
+          Math.abs(navSpring.vx) < 0.12 &&
+          Math.abs(navSpring.targetW - navSpring.w) < 0.2 &&
+          Math.abs(navSpring.targetLift - navSpring.lift) < 0.015;
+
+        if (settled) {
+          navSpring.x = navSpring.targetX;
+          navSpring.vx = 0;
+          navSpring.w = navSpring.targetW;
+          navSpring.lift = navSpring.targetLift;
+          renderNavPillFrame();
+          navSpring.rafId = null;
+          return;
+        }
+        navSpring.rafId = requestAnimationFrame(stepNavSpring);
+      }
+
+      function kickNavSpring() {
+        if (!navSpring.rafId) {
+          navSpring.rafId = requestAnimationFrame(stepNavSpring);
+        }
+      }
 
       function positionSegPill(instant) {
         if (!segGlassPillEl || !routeSeg) return;
@@ -5177,6 +5191,7 @@
         }
       }
 
+      let navTapLiftTimer = null;
       function positionNavPill(tab, opts) {
         if (!navGlassPillEl || !bottomNavEl) return;
         const targetBtn = navBtns.find((b) => b.dataset.tab === tab) || navBtns[0];
@@ -5184,27 +5199,39 @@
         const x = targetBtn.offsetLeft;
         const w = targetBtn.offsetWidth;
         const instant = Boolean(opts && opts.instant);
-        const animateStretch = Boolean(opts && opts.stretch);
+        const pulseLift = Boolean(opts && opts.pulseLift);
 
-        clearTimeout(navGlideTimer);
+        clearTimeout(navTapLiftTimer);
         if (instant) {
-          navGlassPillEl.classList.add("no-anim");
-          navGlassPillEl.style.width = w + "px";
-          navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1, 1)";
-          void navGlassPillEl.offsetWidth;
-          navGlassPillEl.classList.remove("no-anim");
+          navSpring.x = x;
+          navSpring.targetX = x;
+          navSpring.vx = 0;
+          navSpring.w = w;
+          navSpring.targetW = w;
+          navSpring.lift = 0;
+          navSpring.targetLift = 0;
+          navGlassPillEl.classList.remove("is-lifted");
+          renderNavPillFrame();
           return;
         }
 
-        navGlassPillEl.style.width = w + "px";
-        if (animateStretch) {
-          navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1.07, 0.94)";
-          navGlideTimer = setTimeout(() => {
-            navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1, 1)";
-          }, 170);
+        navSpring.targetX = x;
+        navSpring.targetW = w;
+        if (pulseLift) {
+          navGlassPillEl.classList.add("is-lifted");
+          navSpring.targetLift = 0.85;
+          navTapLiftTimer = setTimeout(() => {
+            if (!navSpring.dragging) {
+              navSpring.targetLift = 0;
+              navGlassPillEl.classList.remove("is-lifted");
+              kickNavSpring();
+            }
+          }, 190);
         } else {
-          navGlassPillEl.style.transform = "translate3d(" + x + "px, 0, 0) scale(1, 1)";
+          navSpring.targetLift = 0;
+          navGlassPillEl.classList.remove("is-lifted");
         }
+        kickNavSpring();
       }
 
       function switchTab(tab, fromDrag) {
@@ -5215,7 +5242,7 @@
         navBtns.forEach((b) => {
           b.classList.toggle("active", b.dataset.tab === tab);
         });
-        positionNavPill(tab, { stretch: changed && !fromDrag });
+        positionNavPill(tab, { pulseLift: changed && !fromDrag });
         updateHeader();
         saveUiState();
         if (tab === "log") { renderLog(); PhotoDB.scanAll().then(() => { if (activeTab === "log") renderLog(); }); }
@@ -5227,12 +5254,10 @@
         window.scrollTo(0, 0);
       }
 
-      // iPhone iOS 26 Liquid Glass Touch-Drag / Scrub on Bottom Dock
+      // iOS 26 Interactive Liquid Glass Touch-Hold & Scrub Gesture
       let navTouchActive = false;
       let navDidDrag = false;
       let navStartX = 0;
-      let navStartLeft = 0;
-      let navPillWidth = 0;
       let navHoverTab = activeTab;
       let navSkipClickUntil = 0;
 
@@ -5257,32 +5282,40 @@
         navTouchActive = true;
         navDidDrag = false;
         navStartX = t.clientX;
-        const curBtn = navBtns.find((b) => b.dataset.tab === activeTab) || navBtns[0];
-        navStartLeft = curBtn ? curBtn.offsetLeft : 5;
-        navPillWidth = curBtn ? curBtn.offsetWidth : 72;
         navHoverTab = activeTab;
+        const curBtn = navBtns.find((b) => b.dataset.tab === activeTab) || navBtns[0];
+        if (curBtn && curBtn.offsetWidth > 0) {
+          navSpring.targetW = curBtn.offsetWidth;
+        }
+        // Subtle tactile lift as soon as finger touches the glass pill
+        const over = getTabAtClientX(t.clientX);
+        if (over && over.dataset.tab === activeTab) {
+          navGlassPillEl.classList.add("is-lifted");
+          navSpring.targetLift = 0.72;
+          kickNavSpring();
+        }
       }, { passive: true });
 
       bottomNavEl.addEventListener("touchmove", (e) => {
         if (!navTouchActive || !e.touches || e.touches.length !== 1) return;
         const t = e.touches[0];
         const dx = t.clientX - navStartX;
-        if (!navDidDrag && Math.abs(dx) > 7) {
+        if (!navDidDrag && Math.abs(dx) > 6) {
           navDidDrag = true;
-          clearTimeout(navGlideTimer);
-          navGlassPillEl.classList.add("is-dragging");
+          navSpring.dragging = true;
+          clearTimeout(navTapLiftTimer);
+          navGlassPillEl.classList.add("is-lifted");
+          navSpring.targetLift = 1;
         }
         if (!navDidDrag) return;
         e.preventDefault();
 
         const dockRect = bottomNavEl.getBoundingClientRect();
         const minX = 5;
-        const maxX = Math.max(minX, bottomNavEl.clientWidth - navPillWidth - 5);
-        // Track finger center directly like iOS 26 Liquid Glass lens
-        const rawX = (t.clientX - dockRect.left) - (navPillWidth / 2);
-        const clampedX = Math.max(minX, Math.min(maxX, rawX));
-        navGlassPillEl.style.width = navPillWidth + "px";
-        navGlassPillEl.style.transform = "translate3d(" + clampedX.toFixed(1) + "px, 0, 0) scale(1.06, 1.09)";
+        const maxX = Math.max(minX, bottomNavEl.clientWidth - navSpring.targetW - 5);
+        const rawX = (t.clientX - dockRect.left) - (navSpring.targetW / 2);
+        navSpring.targetX = Math.max(minX, Math.min(maxX, rawX));
+        kickNavSpring();
 
         const overBtn = getTabAtClientX(t.clientX);
         if (overBtn && overBtn.dataset.tab !== navHoverTab) {
@@ -5295,17 +5328,23 @@
       function endNavDrag() {
         if (!navTouchActive) return;
         navTouchActive = false;
+        navSpring.dragging = false;
         if (navDidDrag) {
           navDidDrag = false;
           navSkipClickUntil = Date.now() + 320;
-          navGlassPillEl.classList.remove("is-dragging");
           const target = navHoverTab || activeTab;
+          navSpring.targetLift = 0;
+          navGlassPillEl.classList.remove("is-lifted");
           if (target !== activeTab) {
             switchTab(target, true);
           } else {
             navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === activeTab));
-            positionNavPill(activeTab, { stretch: false });
+            positionNavPill(activeTab, { pulseLift: false });
           }
+        } else {
+          navSpring.targetLift = 0;
+          navGlassPillEl.classList.remove("is-lifted");
+          kickNavSpring();
         }
       }
 
