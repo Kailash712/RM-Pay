@@ -3569,7 +3569,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "v27";
+      const APP_VERSION = "v27.1";
       const BASE_MAP_URL = "https://maps.google.com/?q=13.022473,77.650323";
       const DEFAULT_WA_NUMBER = "7558614960";
       const DRAFT_PHOTO_KEY = "__draft_photo__";
@@ -8465,8 +8465,17 @@
 
       // ==================== SERVICE WORKER & INITIAL BOOT ====================
       if ("serviceWorker" in navigator) {
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (swReloaded) return;
+          swReloaded = true;
+          flushAllPersistentState();
+          window.location.reload();
+        });
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+          navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+            .then((reg) => { try { reg.update(); } catch (e) {} })
+            .catch(() => {});
         });
       }
 
