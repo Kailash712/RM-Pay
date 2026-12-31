@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAFAFA" />
+  <meta name="theme-color" content="#F2F4F7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>RM Pay</title>
@@ -2424,175 +2424,252 @@
     .rmap-seq-row.done .rmap-seq-num { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-ink); }
 
 
-    /* ==================== v27 NOTHING OS FUTURISTIC MONOCHROME THEME (DAY MODE · ZERO LAG 120FPS) ==================== */
+    /* ==================== v28 OXYGENOS 15/16 CERAMIC DAY MODE (120FPS · ZERO BLUR · ZERO CLUTTER) ==================== */
     :root {
-      --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
-      --nothing-bg: #F4F4F5;
-      --nothing-dot: #D4D4D8;
-      --nothing-border: #D4D4D8;
-      --nothing-border-hard: #18181B;
+      --bg: #F2F4F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3F4F6;
+      --surface-chip: #EBEEF3;
+      --ink: #111111;
+      --text: #111827;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+      --border: #ECEEF2;
+      --border-strong: #E2E6EC;
+      --green-bg: #ECFDF5;
+      --green-ink: #065F46;
+      --green-border: #A7F3D0;
+      --radius: 22px;
+      --ox-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 14px rgba(15, 23, 42, 0.03);
+      --ox-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
-    /* Native scrolling dot-matrix canvas (no fixed attachment -> 120fps zero repaint lag) */
-    body {
-      background-color: var(--nothing-bg);
-      background-image: radial-gradient(var(--nothing-dot) 0.9px, transparent 0.9px);
-      background-size: 16px 16px;
-      background-position: 0 0;
+    html, body {
+      background-color: #F2F4F7;
+      background-image: none;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Crisp Hardware Top Bar (Solid opaque matte white, zero GPU blur) */
+    /* Seamless OxygenOS Ceramic Header */
     .topbar {
-      background: #FFFFFF;
-      border-bottom: 1.25px solid var(--nothing-border);
-      padding: 12px 16px;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+      background: #F2F4F7;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+      padding: 13px 16px 11px;
+      box-shadow: none;
     }
 
     .brand-title {
-      font-family: var(--mono);
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #000000;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      text-transform: none;
+      color: #0B0F17;
+      line-height: 1.15;
     }
 
     .brand-sub {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #71717A;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #6B7280;
       margin-top: 2px;
     }
 
     .main {
-      padding: 12px 14px calc(108px + var(--safe-bottom));
+      padding: 10px 14px calc(86px + var(--safe-bottom));
     }
 
-    /* Nothing OS Industrial Matte Cards (zero GPU blur, layout containment for 120fps scroll) */
+    /* OxygenOS 15 Borderless Squircle Ceramic Cards (120fps layout containment) */
     .card,
     .summary-card,
     .log-card,
     .shop-card,
     .seq-toolbar {
       background: #FFFFFF;
-      border: 1.25px solid var(--nothing-border);
-      border-radius: 18px;
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+      border: none;
+      border-radius: 22px;
+      box-shadow: var(--ox-shadow);
       contain: layout style;
     }
 
+    .card,
+    .summary-card {
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .log-card,
+    .shop-card {
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      border-radius: 20px;
+    }
+
+    .seq-toolbar {
+      padding: 13px 14px;
+      margin-bottom: 11px;
+      border-radius: 20px;
+    }
+
     .shop-card.is-revisit {
-      border: 1.5px dashed #000000;
+      border: none;
+      box-shadow: inset 0 0 0 1.5px #111111, var(--ox-shadow);
       background: #FFFFFF;
     }
 
     .shop-card.is-done {
-      border: 1.25px solid var(--green-border);
+      border: none;
+      box-shadow: inset 0 0 0 1px #A7F3D0, var(--ox-shadow);
       background: #FAFFFC;
     }
 
-    /* Nothing OS Technical Section Labels with Crisp Monochrome Dot Indicator */
+    .shop-card.is-missing {
+      border: 1.25px dashed #CBD5E1;
+      box-shadow: none;
+      background: #F8FAFC;
+    }
+
+    /* Quiet, Airy OxygenOS Section Labels */
     .field-label,
     .sum-title,
     .seq-tb-title {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #52525B;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0.005em;
+      color: #6B7280;
+      margin-bottom: 9px;
+      display: block;
     }
 
-    .field-label::before,
-    .sum-title::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #000000;
-      display: inline-block;
-      flex-shrink: 0;
+    .seq-tb-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
     }
 
     .sum-total {
-      font-family: var(--mono);
-      font-size: 27px;
+      font-family: inherit;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.03em;
+      color: #0B0F17;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
     }
 
-    .sum-split,
-    .sum-pending,
-    .date-group-head,
-    .log-amt,
-    .code-tag,
-    .dist-badge,
-    .visit-badge,
-    .stop-num,
-    .amt-input,
-    .less-input.amt,
-    .expr-sum,
-    .rmap-step-pill,
-    .rmap-leg-dist,
-    .rmap-ft-tag {
-      font-family: var(--mono);
+    .sum-split {
+      border-top: 1px solid #F1F3F6;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 13px;
+      color: #6B7280;
     }
 
     .date-group-head {
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 11px;
+      padding: 12px 4px 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6B7280;
+      letter-spacing: 0;
     }
 
-    /* Crisp Hardware Wells (Inputs & Preview) */
+    /* Borderless Ceramic Input Wells */
     .text-input,
     .amt-row,
     .less-input,
-    .caption-preview,
     .selected-party,
     .photo-preview {
-      background: #F4F4F5;
-      border: 1.25px solid #E4E4E7;
-      border-radius: 13px;
+      background: #F3F4F6;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .text-input {
+      padding: 12px 38px 12px 14px;
+      font-size: 14.5px;
+      color: #111827;
     }
 
     .text-input:focus,
     .amt-row:focus-within,
     .less-input:focus {
       background: #FFFFFF;
-      border-color: #000000;
-      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+      border-color: #111111;
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06);
+    }
+
+    .clear-x {
+      background: #E2E6EC;
+      color: #374151;
+    }
+
+    .dropdown {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    .dd-item {
+      border-bottom: 1px solid #F3F4F6;
+      padding: 11px 13px;
     }
 
     .caption-preview {
-      font-family: var(--mono);
-      font-size: 12.5px;
+      background: #F7F8FA;
+      border: 1px solid #ECEEF2;
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
       line-height: 1.55;
-      background: #FAFAFA;
-      border: 1.25px dashed #D4D4D8;
+      color: #111827;
     }
 
     .shop-actions,
-    .log-foot,
-    .sum-split {
-      border-top: 1px dashed #E4E4E7;
+    .log-foot {
+      border-top: 1px solid #F1F3F6;
+      margin-top: 11px;
+      padding-top: 10px;
     }
 
-    /* Tactile Mechanical Nothing OS Buttons (Pure GPU Transform, Zero Blur) */
+    .seq-ctrl-row {
+      border-top: 1px solid #F1F3F6;
+      margin-top: 9px;
+      padding-top: 9px;
+    }
+
+    /* Zero-Clutter Soft-Grey Action Pills & Tactile Press */
     .pill-btn,
-    .icon-btn,
+    .icon-btn {
+      background: #FFFFFF;
+      border: none;
+      color: #111827;
+      box-shadow: var(--ox-shadow-sm);
+      border-radius: 999px;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .pill-btn {
+      height: 36px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+    }
+
     .s-btn,
-    .area-pill,
-    .filter-pill,
-    .mode-pill,
-    .recent-chip,
     .secondary-btn,
     .gallery-btn,
     .sp-change,
@@ -2600,33 +2677,188 @@
     .seq-mini-btn,
     .mini-icon-btn,
     .status-pill,
-    .code-tag,
-    .load-more-btn,
-    .danger-btn,
-    .date-input,
     .plus-btn,
-    .rmap-btn,
-    .rmap-fab,
-    .modal-close {
-      background: #FFFFFF;
-      border: 1.25px solid var(--nothing-border);
-      color: #000000;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
-      transition: transform 0.1s ease, background-color 0.12s ease, border-color 0.12s ease;
+    .remove-photo-btn,
+    .less-clear,
+    .modal-close,
+    .rmap-btn {
+      background: #F2F4F7;
+      border: none;
+      color: #111827;
+      box-shadow: none;
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
 
-    .pill-btn,
-    .s-btn,
-    .mode-pill,
-    .primary-btn,
-    .snap-btn,
+    .s-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .s-btn.subtle {
+      background: #F2F4F7;
+      color: #6B7280;
+    }
+
     .secondary-btn,
     .gallery-btn,
-    .sp-change,
-    .rmap-btn {
-      border-radius: 999px;
+    .load-more-btn,
+    .danger-btn {
+      border-radius: 14px;
+      font-weight: 600;
     }
 
+    .load-more-btn,
+    .danger-btn {
+      background: #FFFFFF;
+      border: none;
+      box-shadow: var(--ox-shadow-sm);
+      color: #111827;
+    }
+
+    .sp-change,
+    .remove-photo-btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .seq-mini-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .mini-icon-btn {
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
+    }
+
+    .status-pill {
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Filter, Area, Recent & Mode Pills */
+    .area-pill,
+    .filter-pill,
+    .date-input {
+      background: #FFFFFF;
+      border: none;
+      box-shadow: var(--ox-shadow-sm);
+      color: #4B5563;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .date-input {
+      height: 33px;
+      padding: 0 11px;
+      color: #111827;
+    }
+
+    .recent-chip,
+    .less-chip {
+      background: #F2F4F7;
+      border: none;
+      color: #374151;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .mode-grid {
+      background: #F2F4F7;
+      padding: 4px;
+      border-radius: 15px;
+      gap: 4px;
+    }
+
+    .mode-pill {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #6B7280;
+      transition: transform 0.12s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .code-tag {
+      background: #F2F4F7;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #111827;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stop-num {
+      border-radius: 999px;
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 11px;
+      min-width: 22px;
+      height: 22px;
+    }
+
+    .visit-badge.revisit {
+      background: #EBEEF3;
+      color: #111111;
+      border: none;
+    }
+
+    .dist-badge {
+      background: #F2F4F7;
+      border: none;
+      color: #4B5563;
+    }
+
+    .loc-pin-btn {
+      background: #F2F4F7;
+      border: none;
+      border-radius: 999px;
+      height: 26px;
+      padding: 0 9px;
+      color: #4B5563;
+    }
+
+    .near-panel {
+      border: none;
+      border-radius: 16px;
+      background: #F7F8FA;
+      box-shadow: inset 0 0 0 1px #ECEEF2;
+    }
+
+    .near-head {
+      background: #F2F4F7;
+      border-bottom: 1px solid #ECEEF2;
+    }
+
+    .near-row {
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .edit-banner {
+      border: none;
+      border-radius: 16px;
+      background: #FFFFFF;
+      box-shadow: inset 0 0 0 1.5px #111111, var(--ox-shadow-sm);
+    }
+
+    /* Tactile Micro-Scale on Tap */
     .pill-btn:active,
     .icon-btn:active,
     .s-btn:active,
@@ -2638,19 +2870,36 @@
     .secondary-btn:active,
     .gallery-btn:active,
     .seq-mini-btn:active,
+    .near-pill-btn:active,
     .rmap-btn:active,
     .rmap-fab:active {
       transform: scale(0.96);
     }
 
-    /* Jet-Black Primary & Active Pills (Sharp Monochrome Hardware Look) */
+    /* Locked Jet-Black Primary & Active Controls */
     .primary-btn,
-    .snap-btn,
+    .snap-btn {
+      background: #111111;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(17, 17, 17, 0.14);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .primary-btn:disabled {
+      background: #D1D5DB;
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
     .pill-btn.black,
     .s-btn.black,
     .s-btn.revisit-on,
     .area-pill.active,
-    .area-pill.revisit-pill.active,
     .filter-pill.active,
     .mode-pill.active,
     .less-chip.active,
@@ -2659,20 +2908,13 @@
     .rmap-btn.primary,
     .rmap-btn.revisit-on,
     .rmap-fab.active {
-      background: #000000;
+      background: #111111;
       color: #FFFFFF;
-      border: 1.25px solid #000000;
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+      border: none;
+      box-shadow: 0 2px 6px rgba(17, 17, 17, 0.14);
     }
 
-    .primary-btn:disabled {
-      background: #D4D4D8;
-      border-color: #D4D4D8;
-      color: #FFFFFF;
-      box-shadow: none;
-    }
-
-    /* Soft Green (ONLY for Sent, QR, Saved Location, Done) */
+    /* Locked Soft Green (ONLY Sent, QR, Done, Saved Location, Here, GPS Live) */
     .pill-btn.qr,
     .status-pill.sent,
     .loc-pin-btn.has-loc,
@@ -2682,154 +2924,52 @@
     .rmap-chip.live,
     .dist-badge.here,
     .visit-badge.done {
-      background: var(--green-bg);
-      color: var(--green-ink);
-      border: 1.25px solid var(--green-border);
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
       box-shadow: none;
     }
 
-    .code-tag {
-      background: #F4F4F5;
-      border: 1px solid #D4D4D8;
-      border-radius: 7px;
-      letter-spacing: 0.04em;
-    }
-
-    .stop-num {
-      border-radius: 999px;
-      background: #000000;
-      color: #FFFFFF;
-    }
-
-    /* ==================== NOTHING OS FLOATING CAPSULE DOCK (120FPS ZERO-LAG SLIDING/DRAGGABLE PILL) ==================== */
-    .bottom-nav {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: calc(14px + var(--safe-bottom));
-      max-width: 528px;
-      margin: 0 auto;
-      z-index: 40;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 1.5px solid #18181B;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 0 rgba(0, 0, 0, 0.08);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 5px;
-      gap: 4px;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      transform: translateZ(0);
-    }
-
-    .nav-glass-pill {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      left: 0;
-      width: 24%;
-      z-index: 1;
-      border-radius: 999px;
-      pointer-events: none;
-      background-color: #000000;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 0.75px, transparent 0.75px);
-      background-size: 6px 6px;
-      transform-origin: center center;
-      will-change: transform, width;
-    }
-
-    .nav-glass-pill.is-lifted {
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-    }
-
-    .nav-btn {
-      position: relative;
-      z-index: 2;
-      border-radius: 999px;
-      padding: 7px 4px;
-      color: #71717A;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: transparent !important;
-      box-shadow: none !important;
-      border: none !important;
-      transition: color 0.14s ease;
-    }
-
-    .nav-btn svg {
-      transition: transform 0.18s cubic-bezier(0.25, 1.4, 0.5, 1);
-    }
-
-    .nav-btn.active {
-      color: #FFFFFF;
-      background: transparent !important;
-      box-shadow: none !important;
-    }
-
-    .nav-btn.active svg {
-      transform: scale(1.08);
-    }
-
-    /* Route Tab Today | Revisit — Nothing OS Hardware Sliding Pill Switch */
+    /* Route Today | Revisit — Clean OxygenOS Ceramic Segmented Pill (Zero JS Glitch) */
     .route-seg {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 4px;
       padding: 4px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      background: #FFFFFF;
-      border: 1.25px solid var(--nothing-border);
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+      margin-bottom: 11px;
+      background: #E5E9F0;
+      border: none;
     }
 
     .seg-glass-pill {
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 0;
-      width: 48%;
-      z-index: 1;
-      border-radius: 999px;
-      pointer-events: none;
-      background: #000000;
-      will-change: transform, width;
-      transition: transform 0.26s cubic-bezier(0.25, 1.15, 0.4, 1), width 0.22s ease;
+      display: none !important;
     }
 
     .route-seg-btn {
-      position: relative;
-      z-index: 2;
       height: 36px;
       border: none;
       border-radius: 999px;
-      background: transparent !important;
-      box-shadow: none !important;
-      color: #71717A;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      background: transparent;
+      color: #6B7280;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      transition: color 0.14s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .route-seg-btn.active {
-      color: #FFFFFF;
-      background: transparent !important;
-      box-shadow: none !important;
+      background: #FFFFFF;
+      color: #111111;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
     .paste-seq-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -2838,58 +2978,135 @@
       min-width: 0;
     }
 
-    /* Crisp Hardware Modals (Zero GPU blur lag) */
+    .paste-seq-row .text-input {
+      background: #FFFFFF;
+      box-shadow: var(--ox-shadow-sm);
+    }
+
+    /* OxygenOS 15 Native Full-Width Bottom Navigation Bar (100% Glitch-Free, Active Icon Pill) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-top: 1px solid #ECEEF2;
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 10px calc(8px + var(--safe-bottom));
+      gap: 2px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .nav-glass-pill {
+      display: none !important;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #7C8492;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+
+    .nav-ic {
+      width: 54px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .nav-btn:active .nav-ic {
+      transform: scale(0.92);
+    }
+
+    .nav-btn.active {
+      color: #111111;
+      font-weight: 700;
+    }
+
+    .nav-btn.active .nav-ic {
+      background: #E8ECF2;
+      color: #111111;
+    }
+
+    .nav-btn.active svg {
+      stroke-width: 2.25;
+    }
+
+    /* OxygenOS Bottom Sheets & Modals (Zero GPU Blur) */
     .modal-backdrop {
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(15, 23, 42, 0.42);
     }
 
     .modal-sheet {
       background: #FFFFFF;
-      border-top: 1.5px solid #18181B;
-      border-radius: 22px 22px 0 0;
-      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.14);
+      border-top: none;
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px calc(20px + var(--safe-bottom));
+      box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.14);
     }
 
     .modal-sheet::before {
       content: "";
       display: block;
-      width: 36px;
+      width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: #D4D4D8;
-      margin: -4px auto 12px;
+      background: #D1D5DB;
+      margin: 0 auto 14px;
     }
 
     .modal-title {
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      color: #0B0F17;
     }
 
     .toast {
-      bottom: calc(90px + var(--safe-bottom));
-      background: #000000;
+      bottom: calc(82px + var(--safe-bottom));
+      background: #111827;
       color: #FFFFFF;
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.02em;
-      border: 1px solid #27272A;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: none;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
     }
 
-    /* MapLibre Full-Viewport + Nothing OS Crisp Controls & Turn Card */
+    /* 2-Wheeler Map Modal — Clean OxygenOS Chrome */
     .rmap-top {
       background: #FFFFFF;
-      border-bottom: 1.25px solid var(--nothing-border);
+      border-bottom: 1px solid #ECEEF2;
+      padding: 10px 12px;
     }
 
     .rmap-title {
-      font-family: var(--mono);
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
 
     .rmap-stage {
@@ -2914,12 +3131,12 @@
       left: 10px;
       right: 58px;
       z-index: 510;
-      background: #000000;
+      background: #111111;
       color: #FFFFFF;
-      border-radius: 14px;
-      border: 1.25px solid #27272A;
-      padding: 8px 11px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      border-radius: 16px;
+      border: none;
+      padding: 9px 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -2931,16 +3148,16 @@
     }
 
     .rmap-turn-main {
-      font-family: var(--mono);
-      font-size: 12.5px;
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 700;
       line-height: 1.25;
       color: #FFFFFF;
     }
 
     .rmap-turn-next {
-      font-size: 11px;
-      color: #A1A1AA;
+      font-size: 11.5px;
+      color: #CBD5E1;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -2949,14 +3166,14 @@
 
     .rmap-speak-btn {
       height: 32px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 999px;
-      border: 1px solid #52525B;
-      background: #18181B;
+      border: none;
+      background: #27272A;
       color: #FFFFFF;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -2964,39 +3181,51 @@
       flex-shrink: 0;
     }
 
-    .rmap-speak-btn:active {
-      background: #27272A;
-    }
-
     .rmap-hud-left {
-      top: 66px;
+      top: 68px;
     }
 
     .rmap-chip {
       background: #FFFFFF;
-      border: 1.25px solid var(--nothing-border);
-      font-family: var(--mono);
-      font-size: 11px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+      border: none;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .rmap-fab,
+    .rmap-zoom-stack {
+      background: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
     }
 
     .rmap-drawer {
       background: #FFFFFF;
-      border-top: 1.5px solid #18181B;
-      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
+      border-top: 1px solid #ECEEF2;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.08);
       max-height: 44vh;
+    }
+
+    .rmap-ft-grid {
+      background: #F3F4F6;
+      border: none;
+      border-radius: 14px;
+    }
+
+    .rmap-btn {
+      border-radius: 999px;
     }
 
     .rmap-unpinned-pill {
       display: none;
-      height: 26px;
-      padding: 0 8px;
+      height: 27px;
+      padding: 0 10px;
       border-radius: 999px;
-      border: 1.25px dashed #000000;
-      background: #FFFFFF;
-      color: #000000;
-      font-family: var(--mono);
-      font-size: 10.5px;
+      border: none;
+      background: #F2F4F7;
+      color: #111827;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -3268,24 +3497,24 @@
     </section>
   </main>
 
-  <!-- BOTTOM NAV (FLOATING iPHONE LIQUID GLASS DOCK — 4 TABS + SLIDING PILL) -->
+  <!-- BOTTOM NAV (OXYGENOS 15 NATIVE CERAMIC BAR — 4 TABS, ZERO GLITCH) -->
   <nav class="bottom-nav" id="bottomNav">
     <div class="nav-glass-pill" id="navGlassPill" aria-hidden="true"></div>
     <button class="nav-btn active" data-tab="pay" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      Pay
+      <span class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+      <span>Pay</span>
     </button>
     <button class="nav-btn" data-tab="log" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      Log
+      <span class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+      <span>Log</span>
     </button>
     <button class="nav-btn" data-tab="route" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-      Route
+      <span class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg></span>
+      <span>Route</span>
     </button>
     <button class="nav-btn" data-tab="shops" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      Shops
+      <span class="nav-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <span>Shops</span>
     </button>
   </nav>
 
@@ -3569,7 +3798,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "v27.1";
+      const APP_VERSION = "v28";
       const BASE_MAP_URL = "https://maps.google.com/?q=13.022473,77.650323";
       const DEFAULT_WA_NUMBER = "7558614960";
       const DRAFT_PHOTO_KEY = "__draft_photo__";
@@ -5067,137 +5296,18 @@
       }
 
       const bottomNavEl = document.getElementById("bottomNav");
-      const navGlassPillEl = document.getElementById("navGlassPill");
-      const segGlassPillEl = document.getElementById("segGlassPill");
       const navBtns = Array.from(document.querySelectorAll("#bottomNav .nav-btn"));
 
-      // True 60fps iOS 26 Liquid Glass Droplet Spring Physics Engine
-      const navSpring = {
-        x: 5,
-        vx: 0,
-        targetX: 5,
-        w: 76,
-        targetW: 76,
-        lift: 0,       // 0 = resting raised crystal capsule, 1 = lifted optical lens droplet
-        targetLift: 0,
-        rafId: null,
-        dragging: false
-      };
+      function positionNavPill() {}
+      function positionSegPill() {}
 
-      function renderNavPillFrame() {
-        if (!navGlassPillEl) return;
-        const speed = Math.min(24, Math.abs(navSpring.vx));
-        const stretchX = 1 + (navSpring.lift * 0.05) + (speed * 0.007);
-        const stretchY = 1 + (navSpring.lift * 0.05) - (speed * 0.003);
-        const liftY = -(navSpring.lift * 1.5);
-        navGlassPillEl.style.width = navSpring.w.toFixed(1) + "px";
-        navGlassPillEl.style.transform =
-          "translate3d(" + navSpring.x.toFixed(2) + "px, " + liftY.toFixed(2) + "px, 0) " +
-          "scale(" + stretchX.toFixed(3) + ", " + stretchY.toFixed(3) + ")";
-      }
-
-      function stepNavSpring() {
-        const stiffness = navSpring.dragging ? 0.34 : 0.20;
-        const damping = navSpring.dragging ? 0.68 : 0.72;
-
-        const forceX = (navSpring.targetX - navSpring.x) * stiffness;
-        navSpring.vx = (navSpring.vx + forceX) * damping;
-        navSpring.x += navSpring.vx;
-        navSpring.w += (navSpring.targetW - navSpring.w) * 0.28;
-        navSpring.lift += (navSpring.targetLift - navSpring.lift) * 0.26;
-
-        renderNavPillFrame();
-
-        const settled =
-          !navSpring.dragging &&
-          Math.abs(navSpring.targetX - navSpring.x) < 0.18 &&
-          Math.abs(navSpring.vx) < 0.12 &&
-          Math.abs(navSpring.targetW - navSpring.w) < 0.2 &&
-          Math.abs(navSpring.targetLift - navSpring.lift) < 0.015;
-
-        if (settled) {
-          navSpring.x = navSpring.targetX;
-          navSpring.vx = 0;
-          navSpring.w = navSpring.targetW;
-          navSpring.lift = navSpring.targetLift;
-          renderNavPillFrame();
-          navSpring.rafId = null;
-          return;
-        }
-        navSpring.rafId = requestAnimationFrame(stepNavSpring);
-      }
-
-      function kickNavSpring() {
-        if (!navSpring.rafId) {
-          navSpring.rafId = requestAnimationFrame(stepNavSpring);
-        }
-      }
-
-      function positionSegPill(instant) {
-        if (!segGlassPillEl || !routeSeg) return;
-        const activeBtn = routeSubTab === "revisit" ? segRevisitBtn : segTodayBtn;
-        if (!activeBtn || activeBtn.offsetWidth === 0) return;
-        if (instant) segGlassPillEl.style.transition = "none";
-        segGlassPillEl.style.width = activeBtn.offsetWidth + "px";
-        segGlassPillEl.style.transform = "translate3d(" + activeBtn.offsetLeft + "px, 0, 0)";
-        if (instant) {
-          void segGlassPillEl.offsetWidth;
-          segGlassPillEl.style.transition = "";
-        }
-      }
-
-      let navTapLiftTimer = null;
-      function positionNavPill(tab, opts) {
-        if (!navGlassPillEl || !bottomNavEl) return;
-        const targetBtn = navBtns.find((b) => b.dataset.tab === tab) || navBtns[0];
-        if (!targetBtn || targetBtn.offsetWidth === 0) return;
-        const x = targetBtn.offsetLeft;
-        const w = targetBtn.offsetWidth;
-        const instant = Boolean(opts && opts.instant);
-        const pulseLift = Boolean(opts && opts.pulseLift);
-
-        clearTimeout(navTapLiftTimer);
-        if (instant) {
-          navSpring.x = x;
-          navSpring.targetX = x;
-          navSpring.vx = 0;
-          navSpring.w = w;
-          navSpring.targetW = w;
-          navSpring.lift = 0;
-          navSpring.targetLift = 0;
-          navGlassPillEl.classList.remove("is-lifted");
-          renderNavPillFrame();
-          return;
-        }
-
-        navSpring.targetX = x;
-        navSpring.targetW = w;
-        if (pulseLift) {
-          navGlassPillEl.classList.add("is-lifted");
-          navSpring.targetLift = 0.85;
-          navTapLiftTimer = setTimeout(() => {
-            if (!navSpring.dragging) {
-              navSpring.targetLift = 0;
-              navGlassPillEl.classList.remove("is-lifted");
-              kickNavSpring();
-            }
-          }, 190);
-        } else {
-          navSpring.targetLift = 0;
-          navGlassPillEl.classList.remove("is-lifted");
-        }
-        kickNavSpring();
-      }
-
-      function switchTab(tab, fromDrag) {
-        const changed = tab !== activeTab;
+      function switchTab(tab) {
         activeTab = tab;
         document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
         document.getElementById("view-" + tab).classList.add("active");
         navBtns.forEach((b) => {
           b.classList.toggle("active", b.dataset.tab === tab);
         });
-        positionNavPill(tab, { pulseLift: changed && !fromDrag });
         updateHeader();
         saveUiState();
         if (tab === "log") {
@@ -5217,7 +5327,6 @@
             renderRoute();
             dirtyTabs.route = false;
           }
-          requestAnimationFrame(() => positionSegPill(true));
         } else if (tab === "shops") {
           if (dirtyTabs.shops) {
             renderShopsTab();
@@ -5227,117 +5336,12 @@
         window.scrollTo(0, 0);
       }
 
-      // iOS 26 Interactive Liquid Glass Touch-Hold & Scrub Gesture
-      let navTouchActive = false;
-      let navDidDrag = false;
-      let navStartX = 0;
-      let navHoverTab = activeTab;
-      let navSkipClickUntil = 0;
-
-      function getTabAtClientX(clientX) {
-        let best = navBtns[0];
-        let bestDist = Infinity;
-        for (let i = 0; i < navBtns.length; i++) {
-          const r = navBtns[i].getBoundingClientRect();
-          const cx = r.left + r.width / 2;
-          const d = Math.abs(clientX - cx);
-          if (d < bestDist) {
-            bestDist = d;
-            best = navBtns[i];
-          }
-        }
-        return best;
-      }
-
-      bottomNavEl.addEventListener("touchstart", (e) => {
-        if (!e.touches || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        navTouchActive = true;
-        navDidDrag = false;
-        navStartX = t.clientX;
-        navHoverTab = activeTab;
-        const curBtn = navBtns.find((b) => b.dataset.tab === activeTab) || navBtns[0];
-        if (curBtn && curBtn.offsetWidth > 0) {
-          navSpring.targetW = curBtn.offsetWidth;
-        }
-        // Subtle tactile lift as soon as finger touches the glass pill
-        const over = getTabAtClientX(t.clientX);
-        if (over && over.dataset.tab === activeTab) {
-          navGlassPillEl.classList.add("is-lifted");
-          navSpring.targetLift = 0.72;
-          kickNavSpring();
-        }
-      }, { passive: true });
-
-      bottomNavEl.addEventListener("touchmove", (e) => {
-        if (!navTouchActive || !e.touches || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        const dx = t.clientX - navStartX;
-        if (!navDidDrag && Math.abs(dx) > 6) {
-          navDidDrag = true;
-          navSpring.dragging = true;
-          clearTimeout(navTapLiftTimer);
-          navGlassPillEl.classList.add("is-lifted");
-          navSpring.targetLift = 1;
-        }
-        if (!navDidDrag) return;
-        e.preventDefault();
-
-        const dockRect = bottomNavEl.getBoundingClientRect();
-        const minX = 5;
-        const maxX = Math.max(minX, bottomNavEl.clientWidth - navSpring.targetW - 5);
-        const rawX = (t.clientX - dockRect.left) - (navSpring.targetW / 2);
-        navSpring.targetX = Math.max(minX, Math.min(maxX, rawX));
-        kickNavSpring();
-
-        const overBtn = getTabAtClientX(t.clientX);
-        if (overBtn && overBtn.dataset.tab !== navHoverTab) {
-          navHoverTab = overBtn.dataset.tab;
-          navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === navHoverTab));
-          try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
-        }
-      }, { passive: false });
-
-      function endNavDrag() {
-        if (!navTouchActive) return;
-        navTouchActive = false;
-        navSpring.dragging = false;
-        if (navDidDrag) {
-          navDidDrag = false;
-          navSkipClickUntil = Date.now() + 320;
-          const target = navHoverTab || activeTab;
-          navSpring.targetLift = 0;
-          navGlassPillEl.classList.remove("is-lifted");
-          if (target !== activeTab) {
-            switchTab(target, true);
-          } else {
-            navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === activeTab));
-            positionNavPill(activeTab, { pulseLift: false });
-          }
-        } else {
-          navSpring.targetLift = 0;
-          navGlassPillEl.classList.remove("is-lifted");
-          kickNavSpring();
-        }
-      }
-
-      bottomNavEl.addEventListener("touchend", endNavDrag, { passive: true });
-      bottomNavEl.addEventListener("touchcancel", endNavDrag, { passive: true });
-
       navBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (Date.now() < navSkipClickUntil) return;
           try { if (navigator.vibrate) navigator.vibrate(6); } catch (err) {}
-          switchTab(btn.dataset.tab, false);
+          switchTab(btn.dataset.tab);
         });
       });
-
-      window.addEventListener("resize", () => {
-        positionNavPill(activeTab, { instant: true });
-        if (activeTab === "route") positionSegPill(true);
-      });
-
-
 
       // ==================== PAY TAB: PARTY SEARCH & RECENT ====================
       function renderRecentChips() {
