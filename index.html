@@ -56,7 +56,6 @@
       top: 0;
       z-index: 30;
       background: rgba(250, 250, 250, 0.94);
-      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
@@ -1192,7 +1191,6 @@
       right: 0;
       z-index: 35;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -2426,118 +2424,168 @@
     .rmap-seq-row.done .rmap-seq-num { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-ink); }
 
 
-    /* ==================== v26 TRUE iPHONE iOS 26 LIQUID GLASS THEME (MONOCHROME DAY MODE + SOFT GREEN) ==================== */
+    /* ==================== v27 NOTHING OS FUTURISTIC MONOCHROME THEME (DAY MODE · ZERO LAG 120FPS) ==================== */
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-bg-strong: rgba(255, 255, 255, 0.72);
-      --glass-bg-clear: rgba(255, 255, 255, 0.42);
-      --glass-rim-top: rgba(255, 255, 255, 0.98);
-      --glass-rim-bot: rgba(255, 255, 255, 0.65);
-      --glass-stroke: rgba(0, 0, 0, 0.085);
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+      --nothing-bg: #F4F4F5;
+      --nothing-dot: #D4D4D8;
+      --nothing-border: #D4D4D8;
+      --nothing-border-hard: #18181B;
     }
 
-    /* Subtle monochrome studio canvas so transparent glass refraction & lifted edges actually show cleanly */
+    /* Native scrolling dot-matrix canvas (no fixed attachment -> 120fps zero repaint lag) */
     body {
-      background:
-        radial-gradient(ellipse 85% 45% at 15% 4%, rgba(255, 255, 255, 0.95) 0%, rgba(236, 238, 242, 0) 68%),
-        radial-gradient(ellipse 75% 48% at 88% 28%, rgba(218, 222, 229, 0.55) 0%, rgba(236, 238, 242, 0) 70%),
-        radial-gradient(ellipse 90% 45% at 45% 96%, rgba(214, 218, 226, 0.58) 0%, rgba(236, 238, 242, 0) 72%),
-        linear-gradient(180deg, #EAEDF2 0%, #F1F3F6 48%, #E5E8EE 100%);
-      background-attachment: fixed;
+      background-color: var(--nothing-bg);
+      background-image: radial-gradient(var(--nothing-dot) 0.9px, transparent 0.9px);
+      background-size: 16px 16px;
+      background-position: 0 0;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Soft ambient bottom veil so scrolling cards glide smoothly under the lifted glass dock */
-    body::after {
-      content: "";
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: calc(56px + var(--safe-bottom));
-      background: linear-gradient(180deg, rgba(236, 239, 244, 0) 0%, rgba(234, 237, 242, 0.68) 100%);
-      pointer-events: none;
-      z-index: 25;
+    /* Crisp Hardware Top Bar (Solid opaque matte white, zero GPU blur) */
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 1.25px solid var(--nothing-border);
+      padding: 12px 16px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
     }
 
-    /* Floating Frosted Top Header */
-    .topbar {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      backdrop-filter: blur(28px) saturate(210%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 6px 22px rgba(0, 0, 0, 0.055),
-        0 1px 0 rgba(0, 0, 0, 0.055),
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #000000;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #71717A;
+      margin-top: 2px;
     }
 
     .main {
-      padding: 12px 14px calc(114px + var(--safe-bottom));
+      padding: 12px 14px calc(108px + var(--safe-bottom));
     }
 
-    /* Raised iOS 26 Liquid Glass Cards (Visible depth, bevelled specular rim & glossy top arc) */
+    /* Nothing OS Industrial Matte Cards (zero GPU blur, layout containment for 120fps scroll) */
     .card,
     .summary-card,
     .log-card,
     .shop-card,
     .seq-toolbar {
-      position: relative;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.48) 56%, rgba(248, 249, 252, 0.62) 100%);
-      -webkit-backdrop-filter: blur(26px) saturate(200%);
-      backdrop-filter: blur(26px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 22px;
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.07),
-        0 2px 6px rgba(0, 0, 0, 0.045),
-        0 0 0 0.6px rgba(0, 0, 0, 0.065),
-        inset 1px 1.5px 0 rgba(255, 255, 255, 1),
-        inset -1px -1.5px 0 rgba(255, 255, 255, 0.65),
-        inset 0 12px 22px -14px rgba(255, 255, 255, 0.9);
+      background: #FFFFFF;
+      border: 1.25px solid var(--nothing-border);
+      border-radius: 18px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+      contain: layout style;
     }
 
     .shop-card.is-revisit {
-      border: 1.5px dashed rgba(0, 0, 0, 0.78);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.64) 100%);
+      border: 1.5px dashed #000000;
+      background: #FFFFFF;
     }
 
     .shop-card.is-done {
-      border-color: rgba(167, 243, 208, 0.95);
-      background: linear-gradient(160deg, rgba(244, 255, 249, 0.78) 0%, rgba(236, 253, 245, 0.56) 100%);
+      border: 1.25px solid var(--green-border);
+      background: #FAFFFC;
     }
 
-    /* Recessed Glass Wells (Inputs, Preview, Selected Party) */
+    /* Nothing OS Technical Section Labels with Crisp Monochrome Dot Indicator */
+    .field-label,
+    .sum-title,
+    .seq-tb-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #52525B;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-label::before,
+    .sum-title::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #000000;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sum-total {
+      font-family: var(--mono);
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .sum-split,
+    .sum-pending,
+    .date-group-head,
+    .log-amt,
+    .code-tag,
+    .dist-badge,
+    .visit-badge,
+    .stop-num,
+    .amt-input,
+    .less-input.amt,
+    .expr-sum,
+    .rmap-step-pill,
+    .rmap-leg-dist,
+    .rmap-ft-tag {
+      font-family: var(--mono);
+    }
+
+    .date-group-head {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 11px;
+    }
+
+    /* Crisp Hardware Wells (Inputs & Preview) */
     .text-input,
     .amt-row,
     .less-input,
     .caption-preview,
     .selected-party,
     .photo-preview {
-      background: linear-gradient(180deg, rgba(236, 239, 244, 0.62) 0%, rgba(248, 249, 252, 0.52) 100%);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.055),
-        inset 0 0 0 0.5px rgba(0, 0, 0, 0.05),
-        0 1px 0 rgba(255, 255, 255, 0.95);
-      border-radius: 14px;
+      background: #F4F4F5;
+      border: 1.25px solid #E4E4E7;
+      border-radius: 13px;
     }
 
     .text-input:focus,
     .amt-row:focus-within,
     .less-input:focus {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(0, 0, 0, 0.85);
-      box-shadow:
-        0 0 0 3px rgba(0, 0, 0, 0.065),
-        0 4px 12px rgba(0, 0, 0, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+      background: #FFFFFF;
+      border-color: #000000;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
     }
 
-    /* RAISED iOS 26 LIQUID GLASS BUTTONS & PILLS (Floating crystal sheen + lifted edge) */
+    .caption-preview {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: #FAFAFA;
+      border: 1.25px dashed #D4D4D8;
+    }
+
+    .shop-actions,
+    .log-foot,
+    .sum-split {
+      border-top: 1px dashed #E4E4E7;
+    }
+
+    /* Tactile Mechanical Nothing OS Buttons (Pure GPU Transform, Zero Blur) */
     .pill-btn,
     .icon-btn,
     .s-btn,
@@ -2560,21 +2608,23 @@
     .rmap-btn,
     .rmap-fab,
     .modal-close {
-      position: relative;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.54) 52%, rgba(240, 242, 246, 0.72) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
-      backdrop-filter: blur(20px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow:
-        0 5px 14px rgba(0, 0, 0, 0.085),
-        0 1.5px 3px rgba(0, 0, 0, 0.06),
-        0 0 0 0.65px rgba(0, 0, 0, 0.085),
-        inset 1px 1.5px 0 rgba(255, 255, 255, 1),
-        inset -1px -1.5px 0 rgba(255, 255, 255, 0.7);
-      transition:
-        transform 0.22s cubic-bezier(0.3, 1.45, 0.45, 1),
-        box-shadow 0.18s ease,
-        background 0.18s ease;
+      background: #FFFFFF;
+      border: 1.25px solid var(--nothing-border);
+      color: #000000;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+      transition: transform 0.1s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pill-btn,
+    .s-btn,
+    .mode-pill,
+    .primary-btn,
+    .snap-btn,
+    .secondary-btn,
+    .gallery-btn,
+    .sp-change,
+    .rmap-btn {
+      border-radius: 999px;
     }
 
     .pill-btn:active,
@@ -2590,14 +2640,10 @@
     .seq-mini-btn:active,
     .rmap-btn:active,
     .rmap-fab:active {
-      transform: scale(0.95) translateY(1px);
-      box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.08),
-        0 0 0 0.65px rgba(0, 0, 0, 0.1),
-        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      transform: scale(0.96);
     }
 
-    /* RAISED SMOKED JET-BLACK OBSIDIAN LIQUID GLASS (Primary & Active Pills — Locked Pure Black + Specular Glass Arc) */
+    /* Jet-Black Primary & Active Pills (Sharp Monochrome Hardware Look) */
     .primary-btn,
     .snap-btn,
     .pill-btn.black,
@@ -2613,27 +2659,20 @@
     .rmap-btn.primary,
     .rmap-btn.revisit-on,
     .rmap-fab.active {
-      background: linear-gradient(180deg, rgba(56, 56, 62, 0.86) 0%, rgba(16, 16, 18, 0.92) 48%, rgba(0, 0, 0, 0.97) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
+      background: #000000;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.24),
-        0 2px 5px rgba(0, 0, 0, 0.18),
-        0 0 0 0.5px rgba(0, 0, 0, 0.85),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1.5px 2px rgba(255, 255, 255, 0.10);
+      border: 1.25px solid #000000;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
     }
 
     .primary-btn:disabled {
-      background: linear-gradient(180deg, rgba(212, 214, 220, 0.72) 0%, rgba(198, 201, 209, 0.68) 100%);
-      border-color: rgba(255, 255, 255, 0.8);
-      color: rgba(255, 255, 255, 0.92);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      background: #D4D4D8;
+      border-color: #D4D4D8;
+      color: #FFFFFF;
+      box-shadow: none;
     }
 
-    /* RAISED SOFT-GREEN CRYSTAL LIQUID GLASS (ONLY for Sent, QR, Saved Location, Done) */
+    /* Soft Green (ONLY for Sent, QR, Saved Location, Done) */
     .pill-btn.qr,
     .status-pill.sent,
     .loc-pin-btn.has-loc,
@@ -2643,190 +2682,111 @@
     .rmap-chip.live,
     .dist-badge.here,
     .visit-badge.done {
-      background: linear-gradient(180deg, rgba(236, 253, 245, 0.90) 0%, rgba(209, 250, 229, 0.64) 55%, rgba(220, 252, 236, 0.78) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
-      backdrop-filter: blur(20px) saturate(200%);
+      background: var(--green-bg);
       color: var(--green-ink);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow:
-        0 5px 14px rgba(6, 95, 70, 0.12),
-        0 1.5px 3px rgba(6, 95, 70, 0.08),
-        0 0 0 0.75px rgba(167, 243, 208, 0.95),
-        inset 1px 1.5px 0 rgba(255, 255, 255, 0.98),
-        inset -1px -1px 0 rgba(167, 243, 208, 0.6);
+      border: 1.25px solid var(--green-border);
+      box-shadow: none;
     }
 
-    /* ==================== EXACT iPHONE iOS 26 FLOATING LIQUID GLASS BOTTOM DOCK ==================== */
-    /* Floats noticeably HIGHER above the bottom with crystal-clear glass + raised optical active droplet */
+    .code-tag {
+      background: #F4F4F5;
+      border: 1px solid #D4D4D8;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .stop-num {
+      border-radius: 999px;
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    /* ==================== NOTHING OS FLOATING CAPSULE DOCK (120FPS ZERO-LAG SLIDING/DRAGGABLE PILL) ==================== */
     .bottom-nav {
       position: fixed;
       left: 16px;
       right: 16px;
-      bottom: calc(18px + var(--safe-bottom));
+      bottom: calc(14px + var(--safe-bottom));
       max-width: 528px;
       margin: 0 auto;
       z-index: 40;
-      border-radius: 34px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(246, 248, 252, 0.48) 100%);
-      -webkit-backdrop-filter: blur(36px) saturate(230%) brightness(1.03);
-      backdrop-filter: blur(36px) saturate(230%) brightness(1.03);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.16),
-        0 5px 14px rgba(0, 0, 0, 0.08),
-        0 0 0 0.65px rgba(0, 0, 0, 0.085),
-        inset 1.5px 2px 1px rgba(255, 255, 255, 1),
-        inset -1.5px -2px 2px rgba(255, 255, 255, 0.72),
-        inset 0 0 18px rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid #18181B;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 0 rgba(0, 0, 0, 0.08);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding: 5px;
       gap: 4px;
-      overflow: visible;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.3s cubic-bezier(0.28, 1.25, 0.4, 1), box-shadow 0.25s ease;
+      transform: translateZ(0);
     }
 
-    .bottom-nav.scrolled {
-      box-shadow:
-        0 22px 50px rgba(0, 0, 0, 0.20),
-        0 6px 16px rgba(0, 0, 0, 0.10),
-        0 0 0 0.65px rgba(0, 0, 0, 0.10),
-        inset 1.5px 2px 1px rgba(255, 255, 255, 1),
-        inset -1.5px -2px 2px rgba(255, 255, 255, 0.75);
-    }
-
-    /* THE RAISED CRYSTAL LIQUID GLASS DROPLET LENS (Sits visibly lifted ON TOP of the glass bar like real iOS 26!) */
     .nav-glass-pill {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 5px;
+      bottom: 5px;
       left: 0;
       width: 24%;
       z-index: 1;
-      border-radius: 28px;
+      border-radius: 999px;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.94) 0%,
-        rgba(255, 255, 255, 0.68) 46%,
-        rgba(238, 240, 245, 0.76) 100%
-      );
-      -webkit-backdrop-filter: blur(12px) saturate(210%);
-      backdrop-filter: blur(12px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 1);
-      box-shadow:
-        0 7px 18px rgba(0, 0, 0, 0.14),
-        0 2px 5px rgba(0, 0, 0, 0.08),
-        0 0 0 0.7px rgba(0, 0, 0, 0.09),
-        inset 0 2px 1.5px rgba(255, 255, 255, 1),
-        inset 0 -2px 3px rgba(0, 0, 0, 0.055),
-        inset 2px 0 3px rgba(255, 255, 255, 0.9),
-        inset -2px 0 3px rgba(255, 255, 255, 0.9);
+      background-color: #000000;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 0.75px, transparent 0.75px);
+      background-size: 6px 6px;
       transform-origin: center center;
       will-change: transform, width;
-      transition: background 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
     }
 
-    /* Curved Specular Light Highlight Arc on top of the Liquid Glass Droplet */
-    .nav-glass-pill::before {
-      content: "";
-      position: absolute;
-      left: 12%;
-      right: 12%;
-      top: 2px;
-      height: 44%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-    }
-
-    /* Bottom Glass Caustic Rim Glow */
-    .nav-glass-pill::after {
-      content: "";
-      position: absolute;
-      left: 18%;
-      right: 18%;
-      bottom: 2px;
-      height: 22%;
-      border-radius: 999px;
-      background: linear-gradient(0deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-    }
-
-    /* When pressed or dragged: Droplet LIFTS UP higher & turns crystal optical lens (exact iOS 26 feel!) */
     .nav-glass-pill.is-lifted {
-      z-index: 3;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.56) 0%,
-        rgba(255, 255, 255, 0.18) 48%,
-        rgba(255, 255, 255, 0.44) 100%
-      );
-      -webkit-backdrop-filter: blur(5px) saturate(260%) contrast(1.08) brightness(1.06);
-      backdrop-filter: blur(5px) saturate(260%) contrast(1.08) brightness(1.06);
-      border: 1.4px solid rgba(255, 255, 255, 1);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.22),
-        0 4px 10px rgba(0, 0, 0, 0.11),
-        0 0 0 0.75px rgba(0, 0, 0, 0.12),
-        inset 0 2.5px 2px rgba(255, 255, 255, 1),
-        inset 0 -2.5px 4px rgba(255, 255, 255, 0.85),
-        inset 3px 0 6px rgba(255, 255, 255, 0.82),
-        inset -3px 0 6px rgba(255, 255, 255, 0.82);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
     }
 
     .nav-btn {
       position: relative;
       z-index: 2;
-      border-radius: 26px;
-      padding: 8px 4px 7px;
+      border-radius: 999px;
+      padding: 7px 4px;
       color: #71717A;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       background: transparent !important;
       box-shadow: none !important;
       border: none !important;
-      transition: color 0.18s ease, transform 0.24s cubic-bezier(0.3, 1.45, 0.45, 1);
+      transition: color 0.14s ease;
     }
 
     .nav-btn svg {
-      transition: transform 0.26s cubic-bezier(0.3, 1.5, 0.45, 1), stroke-width 0.18s ease;
+      transition: transform 0.18s cubic-bezier(0.25, 1.4, 0.5, 1);
     }
 
     .nav-btn.active {
-      color: #000000;
-      font-weight: 700;
+      color: #FFFFFF;
       background: transparent !important;
       box-shadow: none !important;
-      transform: translateY(-1.5px);
     }
 
     .nav-btn.active svg {
-      stroke-width: 2.4;
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
 
-    /* Route Tab Today | Revisit — Matching iOS 26 Raised Crystal Liquid Glass Segmented Switch */
+    /* Route Tab Today | Revisit — Nothing OS Hardware Sliding Pill Switch */
     .route-seg {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
       padding: 4px;
-      border-radius: 18px;
+      border-radius: 999px;
       margin-bottom: 10px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(236, 240, 246, 0.42) 100%);
-      -webkit-backdrop-filter: blur(24px) saturate(210%);
-      backdrop-filter: blur(24px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.065),
-        0 0 0 0.6px rgba(0, 0, 0, 0.07),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-        inset 0 -1px 1px rgba(0, 0, 0, 0.04);
-      overflow: visible;
+      background: #FFFFFF;
+      border: 1.25px solid var(--nothing-border);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
     }
 
     .seg-glass-pill {
@@ -2836,17 +2796,11 @@
       left: 0;
       width: 48%;
       z-index: 1;
-      border-radius: 14px;
+      border-radius: 999px;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.68) 55%, rgba(242, 244, 248, 0.80) 100%);
-      border: 1px solid rgba(255, 255, 255, 1);
-      box-shadow:
-        0 5px 14px rgba(0, 0, 0, 0.12),
-        0 1.5px 3px rgba(0, 0, 0, 0.07),
-        0 0 0 0.6px rgba(0, 0, 0, 0.08),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      background: #000000;
       will-change: transform, width;
-      transition: transform 0.42s cubic-bezier(0.28, 1.28, 0.38, 1), width 0.32s cubic-bezier(0.28, 1.15, 0.38, 1);
+      transition: transform 0.26s cubic-bezier(0.25, 1.15, 0.4, 1), width 0.22s ease;
     }
 
     .route-seg-btn {
@@ -2854,20 +2808,21 @@
       z-index: 2;
       height: 36px;
       border: none;
-      border-radius: 14px;
+      border-radius: 999px;
       background: transparent !important;
       box-shadow: none !important;
       color: #71717A;
-      font-size: 13px;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: color 0.14s ease;
     }
 
     .route-seg-btn.active {
-      color: #000000;
-      font-weight: 700;
-      transform: translateY(-0.5px);
+      color: #FFFFFF;
       background: transparent !important;
       box-shadow: none !important;
     }
@@ -2883,52 +2838,58 @@
       min-width: 0;
     }
 
-    /* Floating Liquid Glass Bottom Sheets & Modals */
+    /* Crisp Hardware Modals (Zero GPU blur lag) */
     .modal-backdrop {
-      background: rgba(0, 0, 0, 0.28);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.48);
     }
 
     .modal-sheet {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 248, 252, 0.78) 100%);
-      -webkit-backdrop-filter: blur(34px) saturate(215%);
-      backdrop-filter: blur(34px) saturate(215%);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      border-bottom: none;
-      border-radius: 28px 28px 0 0;
-      box-shadow:
-        0 -12px 36px rgba(0, 0, 0, 0.14),
-        inset 0 2px 1px rgba(255, 255, 255, 1);
+      background: #FFFFFF;
+      border-top: 1.5px solid #18181B;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.14);
     }
 
     .modal-sheet::before {
       content: "";
       display: block;
-      width: 38px;
+      width: 36px;
       height: 4px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.16);
+      background: #D4D4D8;
       margin: -4px auto 12px;
     }
 
-    .toast {
-      bottom: calc(96px + var(--safe-bottom));
-      background: linear-gradient(180deg, rgba(36, 36, 40, 0.86) 0%, rgba(0, 0, 0, 0.92) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    .modal-title {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    /* v26 MapLibre Clean Full-Viewport + Liquid Glass Map Controls & Turn Card */
+    .toast {
+      bottom: calc(90px + var(--safe-bottom));
+      background: #000000;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      border: 1px solid #27272A;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+
+    /* MapLibre Full-Viewport + Nothing OS Crisp Controls & Turn Card */
     .rmap-top {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
-      -webkit-backdrop-filter: blur(26px) saturate(210%);
-      backdrop-filter: blur(26px) saturate(210%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+      background: #FFFFFF;
+      border-bottom: 1.25px solid var(--nothing-border);
+    }
+
+    .rmap-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .rmap-stage {
@@ -2944,7 +2905,7 @@
 
     .maplibregl-ctrl-attrib {
       font-size: 9px !important;
-      background: rgba(255, 255, 255, 0.72) !important;
+      background: rgba(255, 255, 255, 0.85) !important;
     }
 
     .rmap-turn-banner {
@@ -2953,16 +2914,12 @@
       left: 10px;
       right: 58px;
       z-index: 510;
-      background: linear-gradient(180deg, rgba(32, 32, 36, 0.84) 0%, rgba(0, 0, 0, 0.90) 100%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
-      backdrop-filter: blur(22px) saturate(190%);
+      background: #000000;
       color: #FFFFFF;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      border: 1.25px solid #27272A;
       padding: 8px 11px;
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.26),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -2974,7 +2931,8 @@
     }
 
     .rmap-turn-main {
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 12.5px;
       font-weight: 700;
       line-height: 1.25;
       color: #FFFFFF;
@@ -2982,7 +2940,7 @@
 
     .rmap-turn-next {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.78);
+      color: #A1A1AA;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -2992,11 +2950,12 @@
     .rmap-speak-btn {
       height: 32px;
       padding: 0 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      border: 1px solid #52525B;
+      background: #18181B;
       color: #FFFFFF;
-      font-size: 11.5px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -3006,7 +2965,7 @@
     }
 
     .rmap-speak-btn:active {
-      background: rgba(255, 255, 255, 0.30);
+      background: #27272A;
     }
 
     .rmap-hud-left {
@@ -3014,19 +2973,17 @@
     }
 
     .rmap-chip {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
-      backdrop-filter: blur(20px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+      background: #FFFFFF;
+      border: 1.25px solid var(--nothing-border);
+      font-family: var(--mono);
+      font-size: 11px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
     }
 
     .rmap-drawer {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(246, 248, 252, 0.78) 100%);
-      -webkit-backdrop-filter: blur(30px) saturate(215%);
-      backdrop-filter: blur(30px) saturate(215%);
-      border-top: 1px solid rgba(255, 255, 255, 0.98);
-      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      background: #FFFFFF;
+      border-top: 1.5px solid #18181B;
+      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
       max-height: 44vh;
     }
 
@@ -3035,10 +2992,11 @@
       height: 26px;
       padding: 0 8px;
       border-radius: 999px;
-      border: 1px dashed var(--ink);
-      background: rgba(255, 255, 255, 0.78);
-      color: var(--ink);
-      font-size: 11px;
+      border: 1.25px dashed #000000;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: var(--mono);
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -3053,16 +3011,6 @@
       color: #FFFFFF;
       border: 2.5px solid #FFFFFF;
       box-shadow: 0 0 0 2.5px #2563EB, 0 4px 12px rgba(37, 99, 235, 0.4);
-    }
-
-    /* Smooth Tab Content Entrance */
-    @keyframes rmTabFadeIn {
-      from { opacity: 0.52; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .view.active {
-      animation: rmTabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
   </style>
@@ -3621,7 +3569,7 @@
     (function () {
       "use strict";
 
-      const APP_VERSION = "v26";
+      const APP_VERSION = "v27";
       const BASE_MAP_URL = "https://maps.google.com/?q=13.022473,77.650323";
       const DEFAULT_WA_NUMBER = "7558614960";
       const DRAFT_PHOTO_KEY = "__draft_photo__";
@@ -4356,12 +4304,17 @@
         toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
       }
 
+      const dirtyTabs = { log: true, route: true, shops: true };
+
       function saveShops() {
         localStorage.setItem(STORE_KEYS.SHOPS, JSON.stringify(shops));
+        dirtyTabs.route = true;
+        dirtyTabs.shops = true;
       }
 
       function saveLogs() {
         localStorage.setItem(STORE_KEYS.LOGS, JSON.stringify(logs));
+        dirtyTabs.log = true;
       }
 
       function pushRecent(shopId) {
@@ -4574,6 +4527,8 @@
 
       function saveVisitState() {
         visitState.date = getLocalDateISO();
+        dirtyTabs.route = true;
+        dirtyTabs.shops = true;
         try {
           localStorage.setItem(STORE_KEYS.VISIT_STATE, JSON.stringify(visitState));
         } catch (e) {}
@@ -5131,10 +5086,10 @@
 
       function renderNavPillFrame() {
         if (!navGlassPillEl) return;
-        const speed = Math.min(26, Math.abs(navSpring.vx));
-        const stretchX = 1 + (navSpring.lift * 0.11) + (speed * 0.0085);
-        const stretchY = 1 + (navSpring.lift * 0.15) - (speed * 0.0045);
-        const liftY = -(navSpring.lift * 4.5);
+        const speed = Math.min(24, Math.abs(navSpring.vx));
+        const stretchX = 1 + (navSpring.lift * 0.05) + (speed * 0.007);
+        const stretchY = 1 + (navSpring.lift * 0.05) - (speed * 0.003);
+        const liftY = -(navSpring.lift * 1.5);
         navGlassPillEl.style.width = navSpring.w.toFixed(1) + "px";
         navGlassPillEl.style.transform =
           "translate3d(" + navSpring.x.toFixed(2) + "px, " + liftY.toFixed(2) + "px, 0) " +
@@ -5245,12 +5200,30 @@
         positionNavPill(tab, { pulseLift: changed && !fromDrag });
         updateHeader();
         saveUiState();
-        if (tab === "log") { renderLog(); PhotoDB.scanAll().then(() => { if (activeTab === "log") renderLog(); }); }
-        if (tab === "route") {
-          renderRoute();
+        if (tab === "log") {
+          if (dirtyTabs.log) {
+            renderLog();
+            dirtyTabs.log = false;
+          }
+          const prevKeyCount = existingPhotoKeys.size;
+          PhotoDB.scanAll().then(() => {
+            if (activeTab === "log" && existingPhotoKeys.size !== prevKeyCount) {
+              renderLog();
+              dirtyTabs.log = false;
+            }
+          });
+        } else if (tab === "route") {
+          if (dirtyTabs.route) {
+            renderRoute();
+            dirtyTabs.route = false;
+          }
           requestAnimationFrame(() => positionSegPill(true));
+        } else if (tab === "shops") {
+          if (dirtyTabs.shops) {
+            renderShopsTab();
+            dirtyTabs.shops = false;
+          }
         }
-        if (tab === "shops") renderShopsTab();
         window.scrollTo(0, 0);
       }
 
@@ -5364,9 +5337,7 @@
         if (activeTab === "route") positionSegPill(true);
       });
 
-      window.addEventListener("scroll", () => {
-        bottomNavEl.classList.toggle("scrolled", window.scrollY > 14);
-      }, { passive: true });
+
 
       // ==================== PAY TAB: PARTY SEARCH & RECENT ====================
       function renderRecentChips() {
@@ -6011,6 +5982,7 @@
 
       // ==================== LOG TAB ====================
       function renderLog() {
+        dirtyTabs.log = false;
         const targetIso = selectedLogDate || getLocalDateISO();
         const dateEntries = logs.filter((l) => getLocalDateISO(l.ts) === targetIso);
         let cTot = 0, oTot = 0, qTot = 0, gTot = 0, pendCnt = 0;
@@ -6585,6 +6557,7 @@
 
       // ---------- ROUTE TAB (TODAY SEQUENCE & REVISIT ONLY) ----------
       function renderRoute() {
+        dirtyTabs.route = false;
         const seqCodes = visitState.seq;
         const revCodes = getRevisitCodes();
 
@@ -6824,6 +6797,7 @@
       }
 
       function renderShopsTab() {
+        dirtyTabs.shops = false;
         renderAreaStrip();
         const qLow = shopsSearchTerm.trim().toLowerCase();
         let list = [];
