@@ -1,4 +1,4 @@
-const CACHE_NAME = "rm-pay-v28-cache-1";
+const CACHE_NAME = "rm-pay-v29-cache-1";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
